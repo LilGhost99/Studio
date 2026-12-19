@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EABF4B"/>
+      <stop offset=".28" stop-color="#F3A98A"/>
+      <stop offset=".52" stop-color="#2F8A86"/>
+      <stop offset=".78" stop-color="#5730D5"/>
+      <stop offset="1" stop-color="#1B1640"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grano" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="560">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="multiply" result="b"/>
+      <feComposite in="b" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#grano)">
+    <path d="M96 70 C320 18 452 128 318 214 C170 306 74 344 226 426 C340 486 446 446 484 372" fill="none" stroke="url(#g)" stroke-width="92" stroke-linecap="round"/>
+    <path d="M96 70 C320 18 452 128 318 214 C170 306 74 344 226 426 C340 486 446 446 484 372" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="40" stroke-linecap="round" transform="translate(12 16)"/>
+    <path d="M96 70 C320 18 452 128 318 214 C170 306 74 344 226 426 C340 486 446 446 484 372" fill="none" stroke="url(#luz)" stroke-width="14" stroke-linecap="round" transform="translate(-14 -16)"/>
+  </g>
+</svg>

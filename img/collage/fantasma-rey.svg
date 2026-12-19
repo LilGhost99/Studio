@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 520">
+  <defs>
+    <filter id="mano" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+    <filter id="grano">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#mano)">
+    <!-- Picos de la espalda -->
+    <path d="M372 150 l40 -14 l-14 40 l44 -6 l-26 36 l44 4 l-34 30 l40 14 l-38 22 l34 24 l-40 12 l26 30 l-40 0 l14 36 l-36 -10 Z" fill="#D8FF24"/>
+    <path d="M382 156 l24 -8 l-10 26 l28 -4 l-18 24 l28 4 l-22 20 l26 10 l-24 14 l22 16 l-26 8" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Contorno amarillo -->
+    <path d="M70 300 C58 150 150 78 240 84 C336 90 392 170 384 300 L384 448 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 Z" fill="#D8FF24" stroke="#D8FF24" stroke-width="30" stroke-linejoin="round"/>
+    <!-- Cuerpo -->
+    <path d="M70 300 C58 150 150 78 240 84 C336 90 392 170 384 300 L384 448 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 q-31 44 -62 0 Z" fill="#5730D5" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Ojos -->
+    <ellipse cx="172" cy="206" rx="36" ry="44" fill="#F2F0E8" stroke="#141414" stroke-width="6"/>
+    <circle cx="182" cy="218" r="16" fill="#141414"/>
+    <circle cx="176" cy="211" r="5" fill="#F2F0E8"/>
+    <ellipse cx="292" cy="196" rx="30" ry="36" fill="#F2F0E8" stroke="#141414" stroke-width="6"/>
+    <path d="M262 196 C262 158 322 158 322 196 Z" fill="#141414"/>
+    <circle cx="298" cy="208" r="12" fill="#141414"/>
+    <path d="M256 200 L330 186" stroke="#D8FF24" stroke-width="7" stroke-linecap="round"/>
+    <!-- Boca -->
+    <path d="M128 286 Q236 318 344 278 Q318 392 238 398 Q154 394 128 286 Z" fill="#141414" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M140 292 l14 34 l16 -30 l16 34 l16 -32 l18 34 l16 -34 l18 32 l16 -34 l18 30 l16 -34 l16 28 l14 -32" fill="#F2F0E8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M176 384 l14 -26 l14 28 M262 386 l14 -28 l14 24" fill="#F2F0E8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="236" cy="372" rx="40" ry="16" fill="#E44735"/>
+    <!-- Rayitas de luz -->
+    <path d="M110 250 q-6 -40 14 -74 M100 340 q-4 20 4 40 M352 330 l2 60" fill="none" stroke="#F2F0E8" stroke-width="6" stroke-linecap="round"/>
+    <!-- Corona -->
+    <path d="M196 70 L188 18 L222 44 L240 8 L262 42 L298 16 L294 70 Z" fill="none" stroke="#F2F0E8" stroke-width="7" stroke-linejoin="round" transform="rotate(10 240 40)"/>
+  </g>
+</svg>

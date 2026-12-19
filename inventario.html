@@ -7,12 +7,12 @@
 <script>
   // Tema guardado (o el del sistema) antes de pintar, para que no parpadee.
   (function(){ var t; try{ t = localStorage.getItem('lg-tema'); }catch(e){}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+    document.documentElement.dataset.theme = t || 'dark'; })();
 </script>
-<link rel="icon" href="img/fantasma.svg" type="image/svg+xml">
+<link rel="icon" href="img/lilghost-icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <title>LilGhost Studio — Inventario</title>
 <meta name="robots" content="noindex">
@@ -22,11 +22,11 @@
   .intro h1{font-size:clamp(42px,7vw,72px);}
   .intro .hand{font-size:24px; color:var(--red); display:inline-block; transform:rotate(-3deg);}
   .stat{padding:14px 22px; text-align:center; background:var(--yellow-soft); color:var(--on-pastel); transform:rotate(2deg);}
-  .stat .num{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; line-height:1;}
+  .stat .num{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:38px; line-height:1;}
   .stat .lbl{font-size:13px; font-weight:700;}
 
-  .section-title{display:flex; align-items:baseline; gap:10px; margin:0 0 18px; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px;}
-  .section-title span{font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; color:var(--ink-soft);}
+  .section-title{display:flex; align-items:baseline; gap:10px; margin:0 0 18px; font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:26px;}
+  .section-title span{font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:500; color:var(--ink-soft);}
 
   .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:22px; margin-bottom:50px;}
   .card{position:relative; padding:22px; background:var(--paper); border:var(--border); border-radius:var(--radius); box-shadow:var(--shadow);}
@@ -39,11 +39,11 @@
     margin-bottom:14px;
   }
   .card .icon svg{width:22px; height:22px;}
-  .card h3{margin:0 0 4px; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px;}
+  .card h3{margin:0 0 4px; font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:20px;}
   .card .price{font-size:14px; font-weight:700; color:var(--ink-soft); margin-bottom:16px;}
 
   .stock-row{display:flex; align-items:center; justify-content:space-between;}
-  .stock-count{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:36px; line-height:1;}
+  .stock-count{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:36px; line-height:1;}
   .stock-count.low{color:var(--red);}
   .stock-lbl{font-size:12px; font-weight:700; color:var(--ink-soft); margin-top:2px;}
   .stepper{display:flex; gap:8px;}
