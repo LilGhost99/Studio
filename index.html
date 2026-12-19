@@ -18,10 +18,10 @@
 <style>
   /* ============ Portada LilGhost Studio ============ */
   :root{
-    --s1:#1B1B1A; --s2:#232321; --line:rgba(242,240,232,.12); --mute:#A6A39A;
-    --pri:var(--warm); --on-pri:#141414;
+    --s1:rgba(30,30,29,.72); --s2:#232321; --line:rgba(242,240,232,.12); --mute:#A6A39A;
+    --pri:#F2F0E8; --on-pri:#141414;
   }
-  :root:not([data-theme="dark"]){ --s1:#FFFFFF; --s2:#F7F5EE; --line:rgba(20,20,20,.12); --mute:#5E5B53; }
+  :root:not([data-theme="dark"]){ --s1:#FFFFFF; --s2:#F7F5EE; --line:rgba(20,20,20,.12); --mute:#5E5B53; --pri:#141414; --on-pri:#F2F0E8; }
   body{font-size:16.5px; line-height:1.6;}
   main img, .pie img, .hd img{height:auto;}
   .c{max-width:1180px; margin:0 auto; padding:0 32px;}
@@ -35,7 +35,8 @@
   .b{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border-radius:999px; font:600 16px 'Inter',sans-serif; text-decoration:none; white-space:nowrap; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;}
   .b svg{width:19px; height:19px; flex:none;}
   .b-pri{background:var(--pri); color:var(--on-pri);}
-  .b-pri:hover{background:#F2CD63;}
+  .b-pri:hover{background:#FFFFFF;}
+  :root:not([data-theme="dark"]) .b-pri:hover{background:#2A2A28;}
   .b-sec{border:1.5px solid var(--line); color:var(--ink);}
   .b-sec:hover{border-color:var(--ink);}
   .b:active{transform:scale(.98);}
@@ -43,8 +44,10 @@
   /* Encabezado */
   .hd{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color .3s ease;}
   .hd.is-floating{border-color:var(--line);}
-  .hd .c{display:flex; align-items:center; gap:40px; height:76px;}
-  .hd .brand img{height:38px; width:auto; display:block; filter:var(--logo-filter);}
+  .hd .c{display:flex; align-items:center; gap:40px; height:88px;}
+  .hd .brand{display:flex; align-items:center;}
+  .hd .brand img{height:52px; width:auto; display:block; filter:var(--logo-filter);}
+  .hd .brand img.brand-ghost{height:46px !important;}
   .hd nav{display:flex; gap:32px; margin-left:auto;}
   .hd nav a{font-size:15.5px; font-weight:500; color:var(--mute); text-decoration:none; transition:color .2s ease;}
   .hd nav a:hover{color:var(--ink);}
@@ -57,7 +60,7 @@
   .hero .sub{font-size:19px; margin-top:24px; max-width:500px;}
   .hero .acc{display:flex; gap:12px; flex-wrap:wrap; margin-top:36px;}
   .hero .nota{display:flex; align-items:center; gap:10px; margin-top:28px; font-size:14.5px; color:var(--mute);}
-  .hero .nota i{width:8px; height:8px; border-radius:50%; background:var(--lime); flex:none;}
+  .hero .nota i{width:8px; height:8px; border-radius:50%; background:#7FA98C; flex:none;}
 
   .escena{position:relative; padding:64px 0 40px 40px;}
   .lap{position:relative; z-index:2;}
@@ -178,7 +181,7 @@
   .opciones.swatches .libre{background:conic-gradient(#EF4444,#F59E0B,#A3E635,#22D3EE,#6366F1,#EC4899,#EF4444);}
   .cfg-panel .btn-green{border:0; box-shadow:none; border-radius:999px; background:var(--pri); color:var(--on-pri); min-height:52px; font-weight:600;}
   .cfg-panel .btn-green svg{color:var(--on-pri);}
-  .cfg-panel .btn-green:hover{transform:none; box-shadow:none; background:#F2CD63;}
+  .cfg-panel .btn-green:hover{transform:none; box-shadow:none; filter:brightness(1.05);}
   .cfg-phone{border:1px solid rgba(255,255,255,.16); box-shadow:0 40px 80px -30px rgba(0,0,0,.7);}
   .cfg-vista .hand{display:none;}
   .cfg-titulo, .cfg-nom, .cfg-ini{font-family:'Space Grotesk',sans-serif;}
@@ -250,12 +253,14 @@
   .pie .legal{max-width:none; margin:0; grid-column:1 / -1; padding-top:28px; border-top:1px solid var(--line); color:var(--mute); font-size:13.5px;}
 
   /* La portada no necesita el dock en compu: ya tiene menú arriba */
-  @media (min-width:901px){ .dock{display:none;} body.has-dock{padding-bottom:0;} }
+  body.has-dock .pie{padding-bottom:48px;}
 
   @media (max-width:900px){
     section{padding:80px 0;}
     .c{padding:0 20px;}
-    .hd .c{height:64px;}
+    .hd .c{height:72px;}
+    .hd .brand img{height:42px;}
+    .hd .brand img.brand-ghost{height:38px !important;}
     .hd nav{display:none;}
     .hd .b{margin-left:auto;}
     .hero{padding:40px 0 72px;}
@@ -278,14 +283,14 @@
     .final-box .b{width:100%;}
     .pie .c{grid-template-columns:1fr 1fr;}
     .pie .c > div:first-child{grid-column:1 / -1;}
-    body.has-dock .pie{padding-bottom:150px;}
+    body.has-dock .pie{padding-bottom:40px;}
     .cfg-vista{max-width:250px; width:100%; margin:0 auto; order:-1;}
     .cfg-panel{padding:22px;}
   }
   @media (max-width:520px){
     .hero .acc .b{width:100%;}
     .escena{padding:44px 0 24px 22px;}
-    .hd .brand img{height:32px;}
+    .hd .brand img{height:36px;}
   }
 </style>
 </head>
@@ -293,7 +298,7 @@
 
 <header class="hd">
   <div class="c">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
+    <a class="brand" href="index.html"><img class="brand-ghost" src="img/lilghost-icono.svg" alt="" width="40" height="45"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
     <nav aria-label="Secciones">
       <a href="#trabajo">Trabajo</a>
       <a href="#servicios">Servicios</a>
@@ -533,7 +538,7 @@
     <a class="dock-item" href="exhibidores.html" style="--tile:#E44735;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="dock-label"><span class="hide-mobile">Exhibidores</span><span class="only-mobile">NFC</span></span><span class="dock-dot"></span></a>
     <a class="dock-item" href="precios.html" style="--tile:#5730D5; color:#F2F0E8;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dock-label">Precios</span><span class="dock-dot"></span></a>
     <span class="dock-sep" aria-hidden="true"></span>
-    <a class="dock-item" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20LilGhost%20Studio." target="_blank" rel="noopener" style="--tile:#D8FF24;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg></span><span class="dock-label">WhatsApp</span><span class="dock-dot"></span></a>
+    <a class="dock-item" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20LilGhost%20Studio." target="_blank" rel="noopener" style="--tile:#7FA98C;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg></span><span class="dock-label">WhatsApp</span><span class="dock-dot"></span></a>
     <button class="dock-item dock-plain theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false"><span class="dock-tile"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span><span class="dock-label">Tema</span><span class="dock-dot"></span></button>
   </div>
 </nav>

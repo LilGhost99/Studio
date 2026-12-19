@@ -471,3 +471,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .wiggle, .float, .spin, .stk.bob, .stk.bob-slow{animation:none;}
   .btn{transition:none;}
 }
+
+/* ---------- Fondo de papel negro (modo oscuro) ----------
+   Textura fija detrás de todo y la orilla granulada al final de la página. */
+:root[data-theme="dark"]{ background-color:#151515; --green:#F2F0E8; }
+:root[data-theme="dark"] body{ background-color:transparent; }
+:root[data-theme="dark"]::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:#151515 url("img/fondo-papel.jpg") center top / cover no-repeat;
+}
+:root[data-theme="dark"] body::after{
+  content:""; display:block; width:100%; aspect-ratio:1186 / 106;
+  background:url("img/orilla-papel.jpg") center bottom / 100% 100% no-repeat;
+}
+:root[data-theme="dark"] body::before{ display:none; }
+.btn-green:hover{ filter:brightness(1.06); }
+
+/* ---------- Logo con fantasma ---------- */
+.brand{ gap:10px; text-decoration:none; }
+.brand img.brand-ghost{
+  height:44px !important; width:auto !important; filter:none !important; flex:none;
+  transform:rotate(-6deg); transition:transform .45s cubic-bezier(.3,1.6,.5,1);
+}
+.brand:hover img.brand-ghost{ transform:translateY(-4px) rotate(4deg); }
+.site-header.slim.is-floating .brand img.brand-ghost{ height:36px !important; }
+@media (max-width:640px){ .brand img.brand-ghost{ height:40px !important; } }
+@media (prefers-reduced-motion: reduce){ .brand img.brand-ghost{ transition:none; } }
