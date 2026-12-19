@@ -41,7 +41,7 @@
 
   function pintar(){
     var giro = valor('cfg-giro') || 'barberia';
-    var color = valor('cfg-color') || '#A3E635';
+    var color = valor('cfg-color') || '#EAB308';
     var modo = valor('cfg-modo') || 'oscuro';
     var g = GIROS[giro];
     var nom = (nombre.value || '').trim() || 'Tu Negocio';

@@ -11,14 +11,18 @@
 </script>
 <title>LilGhost Studio — Páginas, citas y tarjetas para tu negocio</title>
 <meta name="description" content="Páginas con citas en línea, tarjetas de sellos y exhibidores NFC para negocios de Pachuca. Precios claros y demo gratis.">
-<link rel="icon" href="img/fantasma.svg" type="image/svg+xml">
+<link rel="icon" href="img/lilghost-icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <style>
   /* ================= Portada estilo collage ================= */
-  :root{--acc:var(--violet);} :root[data-theme="dark"]{--acc:var(--lime);}
+  :root{--acc:var(--violet);} :root[data-theme="dark"]{--acc:var(--warm);}
+  :root{--cta:var(--violet);} :root[data-theme="dark"]{--cta:var(--lime);}
+  .arma li:nth-child(2)::before{background:var(--studio-red); color:#fff;}
+  .arma li:nth-child(3)::before{background:var(--violet); color:#fff;}
+  .sec-h h2 .dd.r{color:var(--studio-red);} .sec-h h2 .dd.v{color:var(--violet);}
   .dd{display:block; color:var(--ink); pointer-events:none;}
 
   /* Encabezado: logo, menú en máquina de escribir y WhatsApp */
@@ -27,7 +31,7 @@
   .top nav{display:flex; gap:30px; margin:0 auto;}
   .top nav a{font:400 14px 'Space Mono',monospace; text-decoration:none; padding:8px 0; border-bottom:2px solid transparent;}
   .top nav a:hover, .top nav a[aria-current]{border-color:currentColor;}
-  .top .wa{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:var(--lime); color:#141414; font-weight:700; font-size:15px; text-decoration:none;}
+  .top .wa{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:700; font-size:15px; text-decoration:none;}
   .top .wa svg{width:19px; height:19px;}
 
   /* Hero */
@@ -36,10 +40,10 @@
   .hero2 .t > .dd{width:44px; margin:0 0 14px 6px;}
   .hero2 h1{font:700 clamp(56px, 7.2vw, 104px)/.9 'Space Grotesk',sans-serif; letter-spacing:-.055em; margin:0 0 30px; width:max-content; max-width:100%;}
   .hero2 h1 em{font-style:italic; position:relative; display:inline-block;}
-  .hero2 h1 em .dd{position:absolute; left:0; bottom:-.3em; width:100%; color:var(--acc);}
+  .hero2 h1 em .dd{position:absolute; left:0; bottom:-.3em; width:100%; color:var(--studio-red);}
   .hero2 .lead{margin:0 0 30px; max-width:440px;}
   .acciones{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
-  .cta-oval{position:relative; display:inline-flex; align-items:center; gap:8px; padding:16px 30px; color:var(--acc); text-decoration:none; font:400 27px 'Caveat Brush',cursive;}
+  .cta-oval{position:relative; display:inline-flex; align-items:center; gap:8px; padding:16px 30px; color:var(--cta); text-decoration:none; font:400 27px 'Caveat Brush',cursive;}
   .cta-oval svg.o{position:absolute; inset:-4px -8px; width:calc(100% + 16px); height:calc(100% + 8px); overflow:visible;}
   .cta-oval svg.a{width:22px; height:22px;}
   .cta-oval:hover svg.o path{stroke-width:4.5;}
@@ -49,19 +53,19 @@
   .collage{position:relative; aspect-ratio:1/1.02; z-index:1;}
   .collage > *{position:absolute; display:block;}
   .c-tubo{left:-6%; top:6%; width:66%;}
-  .c-fant{right:-4%; top:-2%; width:62%; transform:rotate(5deg); z-index:2;}
+  .c-fant{right:1%; top:-3%; width:54%; transform:rotate(4deg); z-index:2;}
   .c-half{left:24%; bottom:-1%; width:43%; transform:rotate(-9deg); z-index:3;}
   .c-stk{left:0; bottom:13%; width:20%; transform:rotate(-10deg); z-index:4; filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);}
   .collage .s1{left:4%; top:2%; width:40px;}
   .collage .s2{right:2%; bottom:6%; width:54px; color:var(--off);}
-  .collage .s3{right:30%; bottom:2%; width:66px; color:var(--acc);}
+  .collage .s3{right:30%; bottom:2%; width:66px; color:var(--studio-red);}
   .c-nota{right:4%; top:66%; z-index:5; font:400 26px 'Caveat Brush',cursive; color:var(--acc); transform:rotate(-6deg); text-align:right; line-height:1;}
 
   /* Cinta */
-  .cinta{position:relative; left:50%; width:100vw; margin:30px 0 90px -50vw; background:var(--lime); color:#141414; transform:rotate(-1.6deg); overflow:hidden;}
+  .cinta{position:relative; left:50%; width:100vw; margin:30px 0 90px -50vw; background:var(--violet); color:var(--off); transform:rotate(-1.6deg); overflow:hidden;}
   .cinta-track{display:flex; width:max-content; animation:marquee 32s linear infinite;}
   .cinta span{font:700 24px 'Space Grotesk',sans-serif; letter-spacing:-.01em; padding:14px 0; white-space:nowrap;}
-  .cinta b{padding:0 22px; color:var(--violet);}
+  .cinta b{padding:0 22px; color:var(--warm);}
   @keyframes marquee{to{transform:translateX(-50%);}}
 
   /* Encabezado de sección manuscrito */
@@ -94,7 +98,7 @@
   .tile:nth-child(4) .t-cel.a{left:8%; top:8%; width:52%; transform:rotate(-8deg); --r2:-8deg;}
   .tile:nth-child(4) .t-cel.b{right:4%; top:26%; width:52%; transform:rotate(7deg); --r2:7deg; z-index:2;}
   .mosaico > .dd.g{position:absolute; right:-28px; bottom:-34px; width:64px; z-index:4;}
-  .mosaico > .dd.z{position:absolute; left:52%; bottom:-46px; width:74px; z-index:4; color:var(--acc);}
+  .mosaico > .dd.z{position:absolute; left:52%; bottom:-46px; width:74px; z-index:4; color:var(--studio-red);}
 
   /* Lo que hago: tarjetas inclinables en oscuro */
   .bloque .tilt-grid{margin-bottom:0;}
@@ -197,7 +201,7 @@
   .arma .sec-h{flex-direction:column; align-items:flex-start;}
   .arma ol{margin:0; padding:0; list-style:none; display:grid; gap:14px; counter-reset:p;}
   .arma li{counter-increment:p; display:flex; gap:14px; align-items:baseline; font:400 14.5px/1.5 'Space Mono',monospace; color:var(--ink-soft);}
-  .arma li::before{content:counter(p); flex:none; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--lime); color:#141414; font:700 15px 'Space Grotesk',sans-serif; transform:translateY(-2px);}
+  .arma li::before{content:counter(p); flex:none; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--warm); color:#141414; font:700 15px 'Space Grotesk',sans-serif; transform:translateY(-2px);}
   .arma li b{color:var(--ink); font-family:'Space Grotesk',sans-serif; font-size:17px;}
 
   /* ---------- Configurador ---------- */
@@ -275,7 +279,7 @@
   .marca{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px; align-items:center;}
   .marca-l{display:grid; grid-template-columns:auto 1fr; gap:34px; align-items:center;}
   .fanta{position:relative; width:180px;}
-  .fanta img{width:100%; display:block; transform:rotate(-8deg);}
+  .fanta img{width:100%; display:block; transform:rotate(-4deg);}
   .fanta .dd{position:absolute; left:-30px; top:-20px; width:44px; transform:rotate(-30deg);}
   .marca h2{font:700 clamp(40px,4.6vw,58px)/.92 'Space Grotesk',sans-serif; letter-spacing:-.045em; margin:0 0 18px; position:relative; display:inline-block;}
   .marca h2 .dd{position:absolute; left:0; bottom:-.42em; width:80%; color:var(--acc);}
@@ -290,7 +294,7 @@
   .papel h3{font:700 34px/1 'Space Grotesk',sans-serif; letter-spacing:-.035em; margin:0 0 12px;}
   .papel p{margin:0 0 24px; font-size:15.5px; line-height:1.5; color:#3a3a3a;}
   .campo-wa{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 7px 7px 20px; border:2px solid #141414; border-radius:999px; text-decoration:none; color:#141414; font-weight:500; font-size:15px;}
-  .campo-wa i{flex:none; width:44px; height:44px; border-radius:50%; background:#141414; color:var(--acc); display:flex; align-items:center; justify-content:center;}
+  .campo-wa i{flex:none; width:44px; height:44px; border-radius:50%; background:#141414; color:var(--warm); display:flex; align-items:center; justify-content:center;}
   .campo-wa i svg{width:20px; height:20px;}
   .campo-wa:hover i{background:var(--violet); color:#fff;}
 
@@ -302,7 +306,7 @@
   .pie nav a:hover{text-decoration:underline;}
   .redes{display:flex; gap:10px; padding-left:28px; border-left:2px solid color-mix(in srgb, var(--ink) 25%, transparent);}
   .redes a{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid var(--ink);}
-  .redes a:hover{background:var(--lime); color:#141414; border-color:var(--acc);}
+  .redes a:hover{background:var(--warm); color:#141414; border-color:var(--warm);}
   .redes svg{width:20px; height:20px;}
   .firma{font:400 30px/1 'Caveat Brush',cursive; text-align:right; transform:rotate(-6deg); position:relative; padding-left:28px; border-left:2px solid color-mix(in srgb, var(--ink) 25%, transparent);}
   .firma .dd{position:absolute; right:0; bottom:-14px; width:90px; color:var(--acc);}
@@ -395,7 +399,7 @@
     </div>
     <div class="collage" aria-hidden="true">
       <img class="c-tubo" src="img/collage/tubo.svg" alt="">
-      <img class="c-fant" src="img/collage/fantasma-rey.svg" alt="">
+      <img class="c-fant" src="img/lilghost.svg" alt="">
       <img class="c-half" src="img/collage/halftone.png" alt="">
       <img class="c-stk" src="img/stickers/monstruo.webp" alt="">
       <svg class="dd s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M5 11l30 18M35 11L5 29" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
@@ -443,7 +447,7 @@
 
   <section class="bloque" id="servicios" aria-labelledby="t-serv">
     <div class="sec-h">
-      <h2 id="t-serv">Lo que hago<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
+      <h2 id="t-serv">Lo que hago<svg class="dd r" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
       <p>Precios claros y una demo gratis con el nombre de tu negocio antes de pagar nada.</p>
     </div>
     <div class="tilt-grid">
@@ -509,7 +513,7 @@
             <div class="b-slot" data-k="citas"><div class="b-citas"><span class="dias"><span>LUN<b>20</b></span><span class="si">MAR<b>21</b></span><span>MIÉ<b>22</b></span><span>JUE<b>23</b></span></span><span class="hora">10:30 ✓</span></div></div>
           </div>
         </div>
-        <div class="b-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L9.6 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><img src="img/fantasma.svg" alt="">LilGhost</span></div>
+        <div class="b-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L9.6 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><img src="img/lilghost-icono.svg" alt="">LilGhost</span></div>
         <div class="b-drag"></div>
         <div class="b-toast">✓ ¡Página publicada!</div>
       </div>
@@ -519,7 +523,7 @@
 
   <section class="bloque" aria-labelledby="t-cfg2">
     <div class="sec-h">
-      <h2 id="t-cfg2">Imagina la tuya<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
+      <h2 id="t-cfg2">Imagina la tuya<svg class="dd v" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
       <p>Escribe el nombre de tu negocio, elige color y mira cómo se vería.</p>
     </div>
   <div id="configurador" aria-labelledby="t-cfg">
@@ -533,7 +537,7 @@
           <input type="text" id="cfg-nombre" maxlength="28" placeholder="Tu Negocio" autocomplete="organization">
         </label>
         <fieldset><legend>Giro</legend><div class="opciones"><input type="radio" name="cfg-giro" id="cfg-giro-barberia" value="barberia" checked><label for="cfg-giro-barberia">Barbería</label><input type="radio" name="cfg-giro" id="cfg-giro-restaurante" value="restaurante"><label for="cfg-giro-restaurante">Restaurante</label><input type="radio" name="cfg-giro" id="cfg-giro-cafeteria" value="cafeteria"><label for="cfg-giro-cafeteria">Cafetería</label><input type="radio" name="cfg-giro" id="cfg-giro-estetica" value="estetica"><label for="cfg-giro-estetica">Estética</label><input type="radio" name="cfg-giro" id="cfg-giro-tienda" value="tienda"><label for="cfg-giro-tienda">Tienda</label><input type="radio" name="cfg-giro" id="cfg-giro-consultorio" value="consultorio"><label for="cfg-giro-consultorio">Consultorio</label></div></fieldset>
-        <fieldset><legend>Color principal</legend><div class="opciones swatches"><input type="radio" name="cfg-color" id="cfg-color-A3E635" value="#A3E635" checked><label for="cfg-color-A3E635" style="--sw:#A3E635;" title="Verde neón"><span class="sr-only">Verde neón</span></label><input type="radio" name="cfg-color" id="cfg-color-EF4444" value="#EF4444"><label for="cfg-color-EF4444" style="--sw:#EF4444;" title="Rojo"><span class="sr-only">Rojo</span></label><input type="radio" name="cfg-color" id="cfg-color-3B82F6" value="#3B82F6"><label for="cfg-color-3B82F6" style="--sw:#3B82F6;" title="Azul"><span class="sr-only">Azul</span></label><input type="radio" name="cfg-color" id="cfg-color-EC4899" value="#EC4899"><label for="cfg-color-EC4899" style="--sw:#EC4899;" title="Rosa"><span class="sr-only">Rosa</span></label><input type="radio" name="cfg-color" id="cfg-color-F97316" value="#F97316"><label for="cfg-color-F97316" style="--sw:#F97316;" title="Naranja"><span class="sr-only">Naranja</span></label><input type="radio" name="cfg-color" id="cfg-color-EAB308" value="#EAB308"><label for="cfg-color-EAB308" style="--sw:#EAB308;" title="Dorado"><span class="sr-only">Dorado</span></label><input type="radio" name="cfg-color" id="cfg-color-x" value="#7C3AED"><label for="cfg-color-x" class="libre" title="Otro color"><span class="sr-only">Otro color</span><input type="color" id="cfg-color-libre" value="#7C3AED" aria-label="Elegir otro color"></label></div></fieldset>
+        <fieldset><legend>Color principal</legend><div class="opciones swatches"><input type="radio" name="cfg-color" id="cfg-color-A3E635" value="#A3E635"><label for="cfg-color-A3E635" style="--sw:#A3E635;" title="Verde neón"><span class="sr-only">Verde neón</span></label><input type="radio" name="cfg-color" id="cfg-color-EF4444" value="#EF4444"><label for="cfg-color-EF4444" style="--sw:#EF4444;" title="Rojo"><span class="sr-only">Rojo</span></label><input type="radio" name="cfg-color" id="cfg-color-3B82F6" value="#3B82F6"><label for="cfg-color-3B82F6" style="--sw:#3B82F6;" title="Azul"><span class="sr-only">Azul</span></label><input type="radio" name="cfg-color" id="cfg-color-EC4899" value="#EC4899"><label for="cfg-color-EC4899" style="--sw:#EC4899;" title="Rosa"><span class="sr-only">Rosa</span></label><input type="radio" name="cfg-color" id="cfg-color-F97316" value="#F97316"><label for="cfg-color-F97316" style="--sw:#F97316;" title="Naranja"><span class="sr-only">Naranja</span></label><input type="radio" name="cfg-color" id="cfg-color-EAB308" value="#EAB308" checked><label for="cfg-color-EAB308" style="--sw:#EAB308;" title="Dorado"><span class="sr-only">Dorado</span></label><input type="radio" name="cfg-color" id="cfg-color-x" value="#7C3AED"><label for="cfg-color-x" class="libre" title="Otro color"><span class="sr-only">Otro color</span><input type="color" id="cfg-color-libre" value="#7C3AED" aria-label="Elegir otro color"></label></div></fieldset>
         <fieldset><legend>Modo</legend><div class="opciones"><input type="radio" name="cfg-modo" id="cfg-modo-oscuro" value="oscuro" checked><label for="cfg-modo-oscuro">Oscuro</label><input type="radio" name="cfg-modo" id="cfg-modo-claro" value="claro"><label for="cfg-modo-claro">Claro</label></div></fieldset>
         <a class="btn btn-green" id="cfg-pedir" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>Quiero esta página</a>
         <p class="cfg-nota">Te mando una demo con el nombre de <b class="cfg-para">tu negocio</b>, gratis y sin compromiso.</p>
@@ -567,7 +571,7 @@
 
   <section class="bloque marca" aria-labelledby="t-marca">
     <div class="marca-l">
-      <div class="fanta"><svg class="dd" viewBox="0 0 50 50" aria-hidden="true"><path d="M8 6l6 20M20 4l4 22M32 8l-2 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><img src="img/fantasma.svg" alt=""></div>
+      <div class="fanta"><img src="img/lilghost.svg" alt=""></div>
       <div>
         <h2 id="t-marca">LilGhost<br>Studio<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
         <p>Un estudio chiquito que arma sistemas a la medida para negocios locales. Sin plantillas genéricas y sin intermediarios: me escribes y te atiendo yo.</p>
@@ -605,12 +609,12 @@
 
 <nav class="dock" aria-label="Menú principal">
   <div class="dock-panel">
-    <a class="dock-item" href="index.html" aria-current="page" style="--tile:#D8FF24;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="dock-label">Inicio</span><span class="dock-dot"></span></a>
+    <a class="dock-item" href="index.html" aria-current="page" style="--tile:#EABF4B;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="dock-label">Inicio</span><span class="dock-dot"></span></a>
     <a class="dock-item" href="paginas-web.html" style="--tile:#F2F0E8;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="dock-label"><span class="hide-mobile">Páginas web</span><span class="only-mobile">Web</span></span><span class="dock-dot"></span></a>
-    <a class="dock-item" href="exhibidores.html" style="--tile:#EABF4B;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="dock-label"><span class="hide-mobile">Exhibidores</span><span class="only-mobile">NFC</span></span><span class="dock-dot"></span></a>
-    <a class="dock-item" href="precios.html" style="--tile:#E44735;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dock-label">Precios</span><span class="dock-dot"></span></a>
+    <a class="dock-item" href="exhibidores.html" style="--tile:#E44735;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="dock-label"><span class="hide-mobile">Exhibidores</span><span class="only-mobile">NFC</span></span><span class="dock-dot"></span></a>
+    <a class="dock-item" href="precios.html" style="--tile:#5730D5; color:#F2F0E8;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="dock-label">Precios</span><span class="dock-dot"></span></a>
     <span class="dock-sep" aria-hidden="true"></span>
-    <a class="dock-item" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20LilGhost%20Studio." target="_blank" rel="noopener" style="--tile:#34A853;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg></span><span class="dock-label">WhatsApp</span><span class="dock-dot"></span></a>
+    <a class="dock-item" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20LilGhost%20Studio." target="_blank" rel="noopener" style="--tile:#D8FF24;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg></span><span class="dock-label">WhatsApp</span><span class="dock-dot"></span></a>
     <button class="dock-item dock-plain theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false"><span class="dock-tile"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span><span class="dock-label">Tema</span><span class="dock-dot"></span></button>
   </div>
 </nav>

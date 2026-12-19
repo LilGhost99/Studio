@@ -11,8 +11,8 @@
   --grid: transparent;
   --blue: var(--violet);
   --red: var(--studio-red);
-  --yellow: var(--lime);
-  --yellow-soft: var(--lime);
+  --yellow: var(--warm);
+  --yellow-soft: var(--warm);
   --green: var(--lime);
   --pink: var(--studio-red);
   --purple: var(--violet);
@@ -20,8 +20,8 @@
   --on-pastel: #141414;
   --on-pastel-soft: #3a3a3a;
   --on-ink: var(--off);
-  --marker: var(--lime);
-  --tape-text: var(--lime);
+  --marker: var(--warm);
+  --tape-text: var(--warm);
   --banner-bg: #F6D9D4;
   --dot-off: #cfcbbf;
   --sk1: #e6e3d9;
@@ -42,9 +42,9 @@
   --paper: #1E1E1E;
   --ink: #F2F0E8;
   --ink-soft: #B9B6AC;
-  --blue: var(--lime);
+  --blue: var(--warm);
   --on-ink: #141414;
-  --marker: rgba(216,255,36,.38);
+  --marker: rgba(234,191,75,.42);
   --tape-text: #141414;
   --banner-bg: #4a2422;
   --dot-off: #4a4a4a;
