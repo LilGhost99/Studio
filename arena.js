@@ -41,7 +41,8 @@
   document.body.appendChild(polvo);
   var pg = polvo.getContext('2d'), granos = [], PW = 0, PH = 0;
   function medirPolvo() {
-    PW = innerWidth; PH = innerHeight;
+    // Un poco más alto que la pantalla, por si el navegador esconde su barra al bajar.
+    PW = innerWidth; PH = innerHeight + 140; polvo.style.height = PH + 'px';
     polvo.width = PW * DPR; polvo.height = PH * DPR;
     pg.setTransform(DPR, 0, 0, DPR, 0, 0);
     var n = Math.round(Math.min(140, PW * PH / 9000));
@@ -150,8 +151,11 @@
     });
     requestAnimationFrame(cuadro);
   }
-  var espera;
+  var espera, anchoAntes = innerWidth;
   addEventListener('resize', function () {
+    // En celular, esconder la barra del navegador cambia el alto: no reiniciar por eso.
+    if (innerWidth === anchoAntes) return;
+    anchoAntes = innerWidth;
     clearTimeout(espera);
     espera = setTimeout(function () { medirPolvo(); medirDunas(); if (quieto) dibujarDunas(0); }, 150);
   });

@@ -24,6 +24,7 @@
   :root:not([data-theme="dark"]){ --s1:#FFFFFF; --s2:#F7F5EE; --line:rgba(20,20,20,.12); --mute:#5E5B53; --pri:#141414; --on-pri:#F2F0E8; }
   body{font-size:16.5px; line-height:1.6;}
   main img, .pie img, .hd img{height:auto;}
+  .faq .c > div:first-child{position:static;}
   .c{max-width:1180px; margin:0 auto; padding:0 32px;}
   h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-.03em; margin:0; color:var(--ink);}
   h2{font-size:clamp(34px,4.2vw,52px); line-height:1.02;}
@@ -319,6 +320,156 @@
     .escena{padding:44px 0 24px 22px;}
     .hd .brand img{height:36px;}
   }
+
+  /* ---------- Maquetas hechas en HTML ---------- */
+  .m-ej{margin-left:auto; padding:2px 8px; border-radius:999px; background:rgba(20,20,20,.08); color:#5E5B53; font:600 10px 'Inter',sans-serif; letter-spacing:.01em;}
+  .m-tel{position:relative; width:270px; padding:9px; background:#0B0B0B; border:1px solid rgba(255,255,255,.16); border-radius:42px; box-shadow:0 50px 90px -30px rgba(0,0,0,.8);}
+  .m-tel::before{content:""; position:absolute; top:17px; left:50%; width:74px; height:20px; margin-left:-37px; background:#0B0B0B; border-radius:12px; z-index:2;}
+  .m-pant{aspect-ratio:9/19; border-radius:33px; background:#F2F0E8; color:#141414; padding:46px 16px 16px; display:flex; flex-direction:column; gap:12px; overflow:hidden; font-family:'Inter',sans-serif;}
+  .m-top{display:flex; align-items:center; gap:8px;}
+  .m-top i{width:28px; height:28px; border-radius:9px; background:#141414; color:var(--warm); display:grid; place-items:center; font:700 14px 'Space Grotesk',sans-serif; font-style:normal;}
+  .m-top b{font:600 13.5px 'Space Grotesk',sans-serif;}
+  .m-h{margin:4px 0 0; font:600 25px/1 'Space Grotesk',sans-serif; letter-spacing:-.03em;}
+  .m-serv{display:grid; gap:6px;}
+  .m-serv span{display:flex; justify-content:space-between; padding:9px 11px; border-radius:11px; background:#fff; border:1.5px solid rgba(20,20,20,.08); font-size:12px; font-weight:600;}
+  .m-serv span.si{border-color:#141414;}
+  .m-serv em{font-style:normal; color:#5E5B53;}
+  .m-dias{display:flex; gap:5px;}
+  .m-dias span{flex:1; display:grid; place-items:center; padding:6px 0; border-radius:10px; background:#fff; font:700 13px 'Space Grotesk',sans-serif;}
+  .m-dias small{font:600 8.5px 'Inter',sans-serif; color:#8A877E;}
+  .m-dias .si{background:#141414; color:#F2F0E8;} .m-dias .si small{color:var(--warm);}
+  .m-horas{display:grid; grid-template-columns:repeat(3,1fr); gap:5px;}
+  .m-horas span{padding:7px 0; text-align:center; border-radius:9px; border:1.5px solid rgba(20,20,20,.1); font-size:11.5px; font-weight:600;}
+  .m-horas .si{background:var(--warm); border-color:var(--warm); animation:latido 2.4s ease-in-out infinite;}
+  .m-btn{margin-top:auto; padding:12px; border-radius:999px; background:#141414; color:#F2F0E8; text-align:center; font-size:13px; font-weight:600;}
+  @keyframes latido{0%,100%{transform:scale(1);} 50%{transform:scale(1.07);}}
+
+  .escena{position:relative; height:560px; padding:0;}
+  .m-tel-hero{position:absolute; left:50%; top:20px; margin-left:-135px; z-index:6; transform:rotate(3deg);}
+  .m-flota{position:absolute; z-index:7; border-radius:18px; box-shadow:0 24px 50px -18px rgba(0,0,0,.7); font-family:'Inter',sans-serif;}
+  .m-flota b{display:block; font:600 14px 'Space Grotesk',sans-serif;}
+  .m-flota span{display:block; font-size:12px; line-height:1.35;}
+  .m-sellos{left:-10px; top:300px; width:220px; padding:16px; background:var(--violet); color:#F2F0E8; transform:rotate(-6deg);}
+  .m-sellos span{color:rgba(242,240,232,.8); margin-top:2px;}
+  .m-puntos{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:12px;}
+  .m-puntos i{aspect-ratio:1; border-radius:50%; background:var(--warm);}
+  .m-puntos i.no{background:transparent; border:2px dashed rgba(242,240,232,.45);}
+  .m-noti{right:-10px; top:200px; display:flex; gap:12px; align-items:center; padding:14px 18px 14px 14px; background:rgba(30,30,29,.92); border:1px solid rgba(255,255,255,.12); color:#F2F0E8; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
+  .m-noti > i{width:38px; height:38px; flex:none; border-radius:12px; background:var(--studio-red); display:grid; place-items:center;}
+  .m-noti > i svg{width:20px; height:20px; color:#fff;}
+  .m-noti span{color:#A6A39A;}
+  .m-res{left:20px; top:80px; padding:12px 16px; background:#F2F0E8; color:#141414; transform:rotate(4deg);}
+  .m-estrellas{display:flex !important; gap:2px; color:var(--warm);}
+  .m-estrellas svg{width:16px; height:16px;}
+  .m-res b{margin-top:4px;}
+  .f1{animation:flota1 6s ease-in-out infinite;} .f2{animation:flota2 7s ease-in-out infinite;} .f3{animation:flota1 6.5s ease-in-out -2s infinite;}
+  @keyframes flota1{0%,100%{translate:0 0;} 50%{translate:0 -12px;}}
+  @keyframes flota2{0%,100%{translate:0 0;} 50%{translate:-8px 10px;}}
+  .m-noti{animation:aparece 7s ease-in-out infinite, flota2 7s ease-in-out infinite;}
+  @keyframes aparece{0%,8%{opacity:0; scale:.85;} 14%,86%{opacity:1; scale:1;} 94%,100%{opacity:0; scale:.85;}}
+
+  /* Paneles de "Lo que hace por tu negocio" */
+  .fila-img{aspect-ratio:5/4; padding:40px;}
+  .fila-img.morado{background:var(--violet);}
+  .m-panel{width:100%; max-width:380px; background:#F2F0E8; color:#141414; border-radius:20px; padding:20px; box-shadow:0 30px 60px -24px rgba(0,0,0,.45); font-family:'Inter',sans-serif; transform:rotate(-2deg);}
+  .m-panel-top{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .m-panel-top b{font:600 17px 'Space Grotesk',sans-serif;}
+  .m-panel ul{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .m-panel li{display:flex; align-items:center; gap:12px; padding:10px 12px; background:#fff; border-radius:12px;}
+  .m-panel time{font:600 13px 'Space Grotesk',sans-serif; width:44px;}
+  .m-panel li div{flex:1;} .m-panel li b{display:block; font-size:13.5px;} .m-panel li span{font-size:12px; color:#5E5B53;}
+  .m-panel li i{font-style:normal; font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px;}
+  .m-panel .ok{background:rgba(20,20,20,.06); color:#5E5B53;}
+  .m-panel .new{background:var(--studio-red); color:#fff;}
+  .m-panel li.nueva{outline:2px solid #141414;}
+  .fila.is-in .m-panel li.nueva, .fila:not(.reveal) .m-panel li.nueva{animation:entra .7s cubic-bezier(.3,1.5,.5,1) .5s both;}
+  @keyframes entra{from{opacity:0; transform:translateX(30px);}}
+  .m-panel-pie{display:flex; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid rgba(20,20,20,.1); font-size:12.5px; font-weight:600; color:#5E5B53;}
+
+  .m-tarjeta{width:100%; max-width:360px; background:#141414; color:#F2F0E8; border-radius:22px; padding:22px; box-shadow:0 30px 60px -24px rgba(0,0,0,.5); transform:rotate(3deg); font-family:'Inter',sans-serif;}
+  .m-tarjeta-top{display:flex; align-items:center;}
+  .m-tarjeta-top b{font:600 18px 'Space Grotesk',sans-serif;}
+  .m-tarjeta .m-ej{background:rgba(242,240,232,.12); color:#A6A39A;}
+  .m-tarjeta p{margin:2px 0 16px; font-size:13px; color:#A6A39A;}
+  .m-sello{display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
+  .m-sello i{aspect-ratio:1; border-radius:50%; border:2px dashed rgba(242,240,232,.3); position:relative;}
+  .m-sello i:not(.premio)::after{content:""; position:absolute; inset:-2px; border-radius:50%; background:var(--warm) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/55% no-repeat; transform:scale(0);}
+  .fila.is-in .m-sello i:not(.premio)::after, .fila:not(.reveal) .m-sello i:not(.premio)::after{animation:sella .45s cubic-bezier(.3,1.7,.5,1) calc(.4s + var(--i) * .16s) forwards;}
+  @keyframes sella{to{transform:scale(1);}}
+  .m-sello i.premio{border-color:var(--studio-red); display:grid; place-items:center;}
+  .m-sello i.premio span{font-size:8.5px; line-height:1.1; text-align:center; font-weight:700; color:var(--studio-red);}
+  .m-tarjeta small{display:block; margin-top:16px; font-size:12px; color:#A6A39A;}
+
+  .m-nfc{position:relative; width:100%; height:100%; display:grid; place-items:center;}
+  .m-placa{position:relative; width:200px; padding:22px 18px 18px; border-radius:16px 16px 6px 6px; background:linear-gradient(160deg, rgba(255,255,255,.95), rgba(242,240,232,.86)); color:#141414; text-align:center; box-shadow:0 30px 50px -20px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.6); transform:rotate(-3deg);}
+  .m-placa::after{content:""; position:absolute; left:-14px; right:-14px; bottom:-14px; height:14px; border-radius:0 0 10px 10px; background:rgba(255,255,255,.55);}
+  .m-placa-nfc{display:block; width:28px; height:28px; margin:0 auto 6px; color:var(--violet);}
+  .m-placa b{display:block; font:600 16px/1.15 'Space Grotesk',sans-serif;}
+  .m-placa .m-estrellas{justify-content:center; margin:8px 0;}
+  .m-qr{display:block; width:76px; height:76px; margin:4px auto 8px; background:
+      conic-gradient(#141414 25%, transparent 0 50%, #141414 0 75%, transparent 0) 0 0/19px 19px,
+      linear-gradient(#fff,#fff); border:6px solid #fff; outline:2px solid #141414; border-radius:4px;}
+  .m-placa small{font-size:10.5px; color:#5E5B53;}
+  .m-cel-toca{position:absolute; right:6%; top:10%; width:110px; aspect-ratio:9/18; background:#0B0B0B; border-radius:22px; padding:6px; border:1px solid rgba(255,255,255,.2); transform:rotate(16deg); animation:toca 3.6s ease-in-out infinite; box-shadow:0 20px 40px -16px rgba(0,0,0,.7);}
+  .m-cel-pant{height:100%; border-radius:17px; background:#F2F0E8; color:#141414; display:grid; place-content:center; gap:6px; text-align:center;}
+  .m-cel-pant b{font:600 13px 'Space Grotesk',sans-serif;}
+  .m-cel-pant .m-estrellas svg{width:11px; height:11px;}
+  @keyframes toca{0%,100%{translate:0 0;} 45%,60%{translate:-26px 18px;}}
+  .m-ondas{position:absolute; left:-30px; bottom:22px; width:60px; height:60px;}
+  .m-ondas i{position:absolute; inset:0; border:2.5px solid var(--warm); border-radius:50%; opacity:0; animation:onda 3.6s ease-out infinite;}
+  .m-ondas i:nth-child(2){animation-delay:.25s;} .m-ondas i:nth-child(3){animation-delay:.5s;}
+  @keyframes onda{0%,40%{opacity:0; transform:scale(.3);} 55%{opacity:1;} 85%,100%{opacity:0; transform:scale(1.5);}}
+
+  /* Pasos con ícono */
+  .paso .ico{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; margin-bottom:22px; transition:transform .4s cubic-bezier(.3,1.6,.5,1);}
+  .paso .ico svg{width:26px; height:26px;}
+  .pasos > .paso:nth-child(2) .ico{background:var(--warm); color:#141414;}
+  .pasos > .paso:nth-child(3) .ico{background:var(--studio-red); color:#fff;}
+  .pasos > .paso:nth-child(4) .ico{background:var(--violet); color:#fff;}
+  .paso:hover .ico{transform:rotate(-8deg) scale(1.08);}
+  .pasos{position:relative;}
+
+  /* Cinta */
+  .cinta-wrap{overflow:hidden; padding:26px 0; position:relative; z-index:3;}
+  .cinta{background:var(--violet); color:var(--off); transform:rotate(-1.5deg); overflow:hidden; margin:0 -3%;}
+  .cinta-track{display:flex; width:max-content; animation:marquee 38s linear infinite;}
+  .cinta span{font:600 22px 'Space Grotesk',sans-serif; letter-spacing:-.01em; padding:16px 0; white-space:nowrap;}
+  .cinta b{padding:0 24px; color:var(--warm); font-weight:600;}
+  @keyframes marquee{to{transform:translateX(-50%);}}
+
+  /* Guía fantasma */
+  .ancla{position:absolute; aspect-ratio:1180 / 1060; pointer-events:none;}
+  .guia{position:fixed; left:0; top:0; z-index:5; width:200px; aspect-ratio:1180 / 1060; transform-origin:0 0; pointer-events:none; opacity:0; transition:opacity .5s ease; will-change:transform;}
+  .guia.listo{opacity:1;}
+  .guia img{position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .35s ease;}
+  .guia img.on{opacity:1;}
+  main section .c{position:relative;}
+  .final-box{min-height:260px; grid-template-columns:200px 1fr auto;}
+  .final-box .ancla{position:relative; width:200px;}
+
+  @media (max-width:900px){
+    .escena{height:520px; max-width:420px; width:100%; margin:0 auto;}
+    .m-sellos{left:-6px; width:190px;}
+    .m-noti{right:-6px;}
+    .m-res{left:0;}
+    .fila-img{padding:24px;}
+    .final-box{grid-template-columns:1fr;}
+    .final-box .ancla{width:130px;}
+  }
+  @media (max-width:520px){
+    .escena{height:480px;}
+    .m-tel-hero{width:236px; margin-left:-118px;}
+    .m-sellos{width:170px; top:300px;} .m-sellos span{display:none;}
+    .m-noti{top:170px;}
+    .m-res{top:40px;}
+    .m-cel-toca{width:88px;}
+    .m-placa{width:176px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .f1, .f2, .f3, .m-noti, .m-horas .si, .m-cel-toca, .m-ondas i, .cinta-track{animation:none !important;}
+    .m-sello i:not(.premio)::after{transform:scale(1); animation:none !important;}
+  }
+
 </style>
 </head>
 <body class="has-dock">
@@ -327,8 +478,8 @@
   <div class="c">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
     <nav aria-label="Secciones">
-      <a href="#trabajo">Trabajo</a>
       <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo trabajo</a>
       <a href="#precios">Precios</a>
       <a href="laboratorio.html">Laboratorio</a>
       <a href="#preguntas">Preguntas</a>
@@ -349,39 +500,50 @@
         </div>
         <p class="nota"><i></i>Te contesto yo directo por WhatsApp.</p>
       </div>
-      <div class="escena">
-        <img class="fant" src="img/lilghost.svg" alt="">
-        <div class="lap"><div class="pant"><img src="img/proyectos/traffic-compu.jpg" alt="Página de Traffic Barber en computadora" width="1600" height="1000"></div><div class="base"></div></div>
-        <div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="Pantalla para apartar cita en Traffic Barber" width="375" height="812"></div>
+      <div class="escena" aria-hidden="true">
+        <div class="ancla" data-guia="normal" data-fijo style="right:-4%; top:-14%; width:38%;"></div>
+        <div class="m-tel m-tel-hero">
+      <div class="m-pant">
+        <div class="m-top"><i>N</i><b>Barbería Norte</b><span class="m-ej">Ejemplo</span></div>
+        <p class="m-h">Agenda tu cita</p>
+        <div class="m-serv"><span class="si">Corte <em>$200</em></span><span>Corte y barba <em>$280</em></span></div>
+        <div class="m-dias"><span class=""><small>LUN</small>20</span><span class="si"><small>MAR</small>21</span><span class=""><small>MIÉ</small>22</span><span class=""><small>JUE</small>23</span><span class=""><small>VIE</small>24</span></div>
+        <div class="m-horas"><span class="">10:00</span><span class="si">10:30</span><span class="">11:00</span><span class="">12:30</span><span class="">16:00</span><span class="">17:30</span></div>
+        <span class="m-btn">Apartar cita</span>
+      </div>
+    </div>
+        <div class="m-flota m-sellos f1">
+          <b>Tarjeta de sellos</b><span>7 de 10 · te faltan 3 para tu corte gratis</span>
+          <div class="m-puntos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i class="no"></i><i class="no"></i></div>
+        </div>
+        <div class="m-flota m-noti f2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b>Nueva cita</b><span>Corte · Mar 21, 10:30</span></div></div>
+        <div class="m-flota m-res f3"><span class="m-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg></span><b>Nueva reseña</b></div>
       </div>
     </div>
   </section>
 
-  <section class="caso" id="trabajo" aria-labelledby="t-caso">
-    <div class="c">
-      <div class="top">
-        <div>
-          <h2 id="t-caso">Caso real: Traffic Barber</h2>
-          <p class="sub">Barbería en Real de Toledo. Tiene página propia, citas en línea, tarjeta de sellos y registro de clientes.</p>
-        </div>
-        <a class="b b-sec" href="paginas-web.html">Ver el proyecto</a>
-      </div>
-      <ul class="pantallas">
-        <li><div class="cel"><img src="img/proyectos/traffic-cel-inicio.jpg" alt="Inicio de la página de Traffic Barber" loading="lazy" width="375" height="812"></div><div><b>Página de inicio</b><span>Lo primero que ven sus clientes.</span></div></li>
-        <li><div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="Pantalla de citas" loading="lazy" width="375" height="812"></div><div><b>Citas en línea</b><span>Servicio, día y hora, sin llamar.</span></div></li>
-        <li><div class="cel"><img src="img/proyectos/traffic-tarjeta.jpg" alt="Tarjeta de sellos" loading="lazy" width="585" height="1266"></div><div><b>Tarjeta de sellos</b><span>Premios para que regresen.</span></div></li>
-        <li><div class="cel"><img src="img/proyectos/traffic-cel-registro.jpg" alt="Registro de cliente" loading="lazy" width="375" height="812"></div><div><b>Registro de clientes</b><span>Con su cumpleaños para regalarle algo.</span></div></li>
-      </ul>
-    </div>
-  </section>
+  <div class="cinta-wrap" aria-hidden="true"><div class="cinta"><div class="cinta-track">
+    <span>Citas en línea<b>✦</b>Tarjeta de sellos<b>✦</b>Exhibidores NFC<b>✦</b>Panel de clientes<b>✦</b>Demo gratis<b>✦</b></span>
+    <span>Citas en línea<b>✦</b>Tarjeta de sellos<b>✦</b>Exhibidores NFC<b>✦</b>Panel de clientes<b>✦</b>Demo gratis<b>✦</b></span>
+  </div></div></div>
 
   <section id="servicios" aria-labelledby="t-serv">
     <div class="c">
+      <div class="ancla" data-guia="normal" data-modo="borde" style="right:0; top:0; width:120px;"></div>
       <h2 id="t-serv">Lo que hace por tu negocio</h2>
-      <p class="sub">Tres piezas que funcionan juntas o por separado.</p>
+      <p class="sub">Tres piezas que funcionan juntas o por separado. <a class="mas" style="margin:0" href="paginas-web.html#proyecto">Ver un caso real</a></p>
       <div class="filas">
         <div class="fila">
-          <div class="fila-img amar"><div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="" loading="lazy" width="375" height="812"></div></div>
+          <div class="fila-img amar"><div class="m-panel">
+              <div class="m-panel-top"><b>Tu agenda de hoy</b><span class="m-ej">Ejemplo</span></div>
+              <ul>
+                <li><time>10:00</time><div><b>Carlos</b><span>Corte</span></div><i class="ok">Confirmada</i></li>
+                <li class="nueva"><time>10:30</time><div><b>Andrea</b><span>Corte y barba</span></div><i class="new">Nueva</i></li>
+                <li><time>12:30</time><div><b>Luis</b><span>Diseño</span></div><i class="ok">Confirmada</i></li>
+                <li><time>16:00</time><div><b>Mariana</b><span>Corte</span></div><i class="ok">Confirmada</i></li>
+              </ul>
+              <div class="m-panel-pie"><span>4 citas hoy</span><span>$960 estimado</span></div>
+            </div></div>
           <div>
             <h3>Apartan su cita solos</h3>
             <p>Tus clientes eligen servicio, día y hora desde su celular, a cualquier hora. Tú ves tu agenda en tu panel y les llega la confirmación por WhatsApp.</p>
@@ -390,7 +552,12 @@
           </div>
         </div>
         <div class="fila">
-          <div class="fila-img rojo"><div class="cel"><img src="img/proyectos/traffic-tarjeta.jpg" alt="" loading="lazy" width="585" height="1266"></div></div>
+          <div class="fila-img rojo"><div class="m-tarjeta">
+              <div class="m-tarjeta-top"><b>Barbería Norte</b><span class="m-ej">Ejemplo</span></div>
+              <p>Cliente frecuente</p>
+              <div class="m-sello"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i class="premio"><span>Corte<br>gratis</span></i><i class="premio"><span>Barba<br>gratis</span></i></div>
+              <small>Cada visita suma un sello.</small>
+            </div></div>
           <div>
             <h3>Regresan por su premio</h3>
             <p>Una tarjeta de sellos en el celular, sin descargar ninguna app. Cada visita suma un sello y tú decides el premio.</p>
@@ -399,7 +566,16 @@
           </div>
         </div>
         <div class="fila">
-          <div class="fila-img foto"><img src="img/placa-wifi.jpg" alt="Exhibidor NFC de acrílico con código QR para conectarse al WiFi" loading="lazy" width="900" height="756"></div>
+          <div class="fila-img morado"><div class="m-nfc">
+              <div class="m-placa">
+                <span class="m-placa-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+                <b>¿Te gustó?<br>Déjanos tu reseña</b>
+                <span class="m-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg></span>
+                <span class="m-qr"></span>
+                <small>Acerca tu celular o escanea</small>
+              </div>
+              <div class="m-cel-toca"><span class="m-ondas"><i></i><i></i><i></i></span><div class="m-cel-pant"><span class="m-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg></span><b>¡Gracias!</b></div></div>
+            </div></div>
           <div>
             <h3>Te dejan reseña con un toque</h3>
             <p>Un exhibidor de acrílico con tu logo para tu mostrador. Lo tocan con el celular o escanean el QR, y se abre tu Google, tu WiFi o tu WhatsApp.</p>
@@ -411,20 +587,22 @@
     </div>
   </section>
 
-  <section aria-labelledby="t-pasos">
+  <section id="como" aria-labelledby="t-pasos">
     <div class="c">
       <h2 id="t-pasos">Cómo trabajamos</h2>
       <p class="sub">Sin contratos largos y viendo tu página antes de pagar.</p>
       <div class="pasos">
-        <div class="paso"><small>Primero</small><h3>Me cuentas de tu negocio</h3><p>Tus servicios, horarios y cómo trabajas, por WhatsApp.</p></div>
-        <div class="paso"><small>Luego</small><h3>Te mando una demo gratis</h3><p>Una primera versión con tu nombre para que la veas en tu celular y me digas qué cambiar.</p></div>
-        <div class="paso"><small>Al final</small><h3>La publicamos</h3><p>Queda con su propio link, lista para tus redes, tu WhatsApp y tu Google.</p></div>
+        <div class="ancla" data-guia="normal" style="right:0; top:-150px; width:170px;"></div>
+        <div class="paso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><small>Primero</small><h3>Me cuentas de tu negocio</h3><p>Tus servicios, horarios y cómo trabajas, por WhatsApp.</p></div>
+        <div class="paso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M9 8l2 2 4-4"/></svg></span><small>Luego</small><h3>Te mando una demo gratis</h3><p>Una primera versión con tu nombre para que la veas en tu celular y me digas qué cambiar.</p></div>
+        <div class="paso"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><small>Al final</small><h3>La publicamos</h3><p>Queda con su propio link, lista para tus redes, tu WhatsApp y tu Google.</p></div>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="t-cfg">
     <div class="c">
+      <div class="ancla" data-guia="paginas" data-modo="borde" style="right:0; top:0; width:120px;"></div>
       <h2 id="t-cfg">Mira cómo se vería la tuya</h2>
       <p class="sub">Escribe el nombre de tu negocio y elige giro y color. Es una muestra: la demo real la armo con tus servicios.</p>
   <div id="configurador" aria-labelledby="t-cfg">
@@ -475,7 +653,8 @@
     <div class="c">
       <h2 id="t-precios">Precios</h2>
       <p class="sub">Los paquetes con mensualidad incluyen un exhibidor NFC.</p>
-      <div class="planes">
+      <div class="planes" style="position:relative;">
+        <div class="ancla" data-guia="precios" style="right:-10px; top:-158px; width:190px;"></div>
         <div class="plan plan-top">
         <div class="plan-a"><h3>Página + citas + sellos</h3><span class="plan-tag">El más completo</span><p>Tu página con citas en línea, tarjeta de sellos y panel para ver todo.</p></div>
         <div class="plan-b"><span class="precio">$1,200</span><span class="mes">+ $249 al mes</span></div>
@@ -514,6 +693,7 @@
         <a class="b b-sec" href="laboratorio.html">Ver el laboratorio</a>
       </div>
       <div class="tres">
+        <div class="ancla" data-guia="laboratorio" style="left:-30px; top:-90px; width:180px;"></div>
         <div class="cel"><img src="img/proyectos/dof-cel.jpg" alt="El DOF sin drama" loading="lazy" width="375" height="812"></div>
         <div class="cel"><img src="img/proyectos/piso-cel.jpg" alt="Piso de Remates" loading="lazy" width="375" height="812"></div>
         <div class="cel"><img src="img/proyectos/recocina-cel.jpg" alt="ReCocina" loading="lazy" width="375" height="812"></div>
@@ -525,6 +705,7 @@
     <div class="c">
       <div>
         <h2 id="t-faq">Preguntas frecuentes</h2>
+        <div class="ancla" data-guia="preguntas" data-modo="borde" style="right:0; top:0; width:120px;"></div>
         <a class="mas" href="preguntas.html">Ver todas las preguntas</a>
       </div>
       <div><details><summary>¿Mis clientes tienen que descargar una app?<span aria-hidden="true"></span></summary><p>No. Abren tu página desde el navegador. Con el exhibidor solo acercan el celular, y si no tiene NFC escanean el código QR con la cámara.</p></details><details><summary>¿Cuánto tarda en estar lista?<span aria-hidden="true"></span></summary><p>Una página con citas queda lista en 10 a 15 días. Un exhibidor NFC, en 5 a 7 días.</p></details><details><summary>¿Cómo se paga?<span aria-hidden="true"></span></summary><p>Primero te enseño una demo gratis. Si te gusta, pagas 50% al empezar y 50% al entregar.</p></details><details><summary>¿Qué incluye la mensualidad?<span aria-hidden="true"></span></summary><p>Tu página siempre en línea, soporte por WhatsApp de lunes a sábado, hasta 3 cambios al mes y arreglos sin costo.</p></details><details><summary>¿Me puedo salir cuando quiera?<span aria-hidden="true"></span></summary><p>Sí. No hay plazo forzoso: solo avísame con 15 días de anticipación.</p></details></div>
@@ -534,7 +715,7 @@
   <section class="final" aria-labelledby="t-final">
     <div class="c">
       <div class="final-box">
-        <img src="img/lilghost.svg" alt="">
+        <div class="ancla" data-guia="normal" data-fijo></div>
         <div>
           <h2 id="t-final">Pide tu demo gratis</h2>
           <p>Te mando por WhatsApp una demo con el nombre y los servicios de tu negocio. Sin compromiso.</p>
@@ -558,6 +739,14 @@
   </div>
 </footer>
 
+<div class="guia" aria-hidden="true">
+  <img data-traje="normal" src="img/fantasmas/normal.svg" alt="">
+  <img data-traje="paginas" src="img/fantasmas/paginas.svg" alt="">
+  <img data-traje="precios" src="img/fantasmas/precios.svg" alt="">
+  <img data-traje="laboratorio" src="img/fantasmas/laboratorio.svg" alt="">
+  <img data-traje="preguntas" src="img/fantasmas/preguntas.svg" alt="">
+  <img data-traje="exhibidores" src="img/fantasmas/exhibidores.svg" alt="">
+</div>
 <nav class="dock" aria-label="Menú principal">
   <div class="dock-panel">
     <a class="dock-item" href="index.html" aria-current="page" style="--tile:#EABF4B;"><span class="dock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="dock-label">Inicio</span><span class="dock-dot"></span></a>
@@ -575,15 +764,55 @@
   (function(){ var h=document.querySelector('.hd'); function r(){ h.classList.toggle('is-floating', scrollY>8); } addEventListener('scroll', r, {passive:true}); r(); })();
 </script>
 <script>
-  // La compu y el cel se mueven tantito con el mouse.
+  // ---- El fantasma guía ----
+  // Vive fijo en la pantalla y, conforme bajas, vuela a acomodarse en cada sección
+  // (con su disfraz). En secciones largas se asoma desde la orilla y te acompaña.
   (function(){
-    var e=document.querySelector('.escena'); if(!e || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var lap=e.querySelector('.lap'), cel=e.querySelector('.cel');
-    document.querySelector('.hero').addEventListener('pointermove', function(ev){
-      var x=ev.clientX/innerWidth-.5, y=ev.clientY/innerHeight-.5;
-      lap.style.translate=(x*-12)+'px '+(y*-8)+'px'; cel.style.translate=(x*18)+'px '+(y*12)+'px';
-    });
-    document.querySelector('.hero').addEventListener('pointerleave', function(){ lap.style.translate=cel.style.translate=''; });
+    var g = document.querySelector('.guia'); if(!g) return;
+    var anclas = [].slice.call(document.querySelectorAll('.ancla'));
+    var trajes = {}; [].forEach.call(g.querySelectorAll('img'), function(i){ trajes[i.dataset.traje] = i; });
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var B = 200, cur = null, v = {x:0, y:0, s:0, r:0}, traje = '';
+    function ponerTraje(t){ if(t === traje) return; traje = t; for(var k in trajes) trajes[k].classList.toggle('on', k === t); }
+    function activa(){
+      var linea = innerHeight * .55, a = anclas[0];
+      for(var i = 0; i < anclas.length; i++){ var s = anclas[i].closest('section') || anclas[i]; if(s.getBoundingClientRect().top <= linea) a = anclas[i]; }
+      return a;
+    }
+    function meta(a){
+      var r = a.getBoundingClientRect(), w = r.width, h = w * 1060 / 1180;
+      var m = { x:r.left, y:r.top, w:w, r:+(a.dataset.rot || 0), f:a.dataset.voltea ? -1 : 1 };
+      var borde = a.dataset.modo === 'borde' || (innerWidth < 900 && !a.hasAttribute('data-fijo'));
+      if(borde){
+        // Se asoma desde la orilla derecha y se queda a la vista mientras dura la sección.
+        w = Math.min(190, Math.max(84, innerWidth * .11)); h = w * 1060 / 1180;
+        m.w = w; m.x = innerWidth - w * (innerWidth < 900 ? .44 : .52); m.f = -1; m.r = -10;
+        var s = (a.closest('section') || a).getBoundingClientRect();
+        m.y = Math.min(Math.max(r.top, innerHeight * .32), Math.max(s.bottom - h, -h));
+      }
+      return m;
+    }
+    function cuadro(t){
+      var a = activa(), m = meta(a);
+      ponerTraje(a.dataset.guia);
+      if(!cur || quieto){ cur = {x:m.x, y:m.y, w:m.w, r:m.r, f:m.f}; }
+      else {
+        var k = .075, d = .78;
+        v.x = (v.x + (m.x - cur.x) * k) * d; v.y = (v.y + (m.y - cur.y) * k) * d;
+        v.s = (v.s + (m.w - cur.w) * k) * d; v.r = (v.r + (m.r - cur.r) * k) * d;
+        cur.x += v.x; cur.y += v.y; cur.w += v.s; cur.r += v.r;
+        cur.f += (m.f - cur.f) * .12;
+      }
+      var flota = quieto ? 0 : Math.sin(t / 850) * 7;
+      var inclina = quieto ? 0 : Math.max(-22, Math.min(22, v.x * .9 + v.y * .25));
+      var s = cur.w / B;
+      // Volteado: se dibuja hacia la izquierda desde x, así que se recorre su ancho.
+      var x = cur.x + (1 - cur.f) / 2 * cur.w;
+      g.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (cur.y + flota).toFixed(1) + 'px,0) scale(' + (s * cur.f).toFixed(3) + ',' + s.toFixed(3) + ') rotate(' + (cur.r + inclina * cur.f).toFixed(2) + 'deg)';
+      g.classList.add('listo');
+      requestAnimationFrame(cuadro);
+    }
+    requestAnimationFrame(cuadro);
   })();
 </script>
 <script src="configurador.js" defer></script>

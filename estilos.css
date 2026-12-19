@@ -477,8 +477,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 :root[data-theme="dark"]{ background-color:#151515; --green:#F2F0E8; }
 :root[data-theme="dark"] body{ background-color:transparent; }
 :root[data-theme="dark"]::before{
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  content:""; position:fixed; left:0; right:0; top:0; height:100vh; height:100lvh; z-index:-1; pointer-events:none;
   background:#151515 url("img/fondo-papel.jpg") center top / cover no-repeat;
+  /* En celular la textura se ve más fina y no brinca cuando se esconde la barra del navegador. */
+  transform:translateZ(0);
 }
 :root[data-theme="dark"] body::after{
   content:""; display:block; width:100%; aspect-ratio:1186 / 106;
@@ -513,6 +515,9 @@ a.sticker:hover, .prices > .sticker:hover{ transform:translate(-3px,-4px); }
 }
 
 /* ---------- Arena en movimiento (arena.js) ---------- */
-.arena-polvo{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.arena-polvo{ position:fixed; left:0; top:0; width:100%; height:100vh; height:100lvh; z-index:-1; pointer-events:none; }
 .arena-dunas{ display:block; width:100%; pointer-events:none; }
 :root.arena-on[data-theme="dark"] body::after{ display:none; }
+@media (max-width:640px){
+  :root[data-theme="dark"]::before{ background-size:auto 100%; background-position:center top; opacity:.9; }
+}
