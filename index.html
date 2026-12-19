@@ -46,8 +46,7 @@
   .hd.is-floating{border-color:var(--line);}
   .hd .c{display:flex; align-items:center; gap:40px; height:88px;}
   .hd .brand{display:flex; align-items:center;}
-  .hd .brand img{height:52px; width:auto; display:block; filter:var(--logo-filter);}
-  .hd .brand img.brand-ghost{height:46px !important;}
+  .hd .brand img{height:58px; width:auto; display:block; filter:var(--logo-filter);}
   .hd nav{display:flex; gap:32px; margin-left:auto;}
   .hd nav a{font-size:15.5px; font-weight:500; color:var(--mute); text-decoration:none; transition:color .2s ease;}
   .hd nav a:hover{color:var(--ink);}
@@ -255,12 +254,40 @@
   /* La portada no necesita el dock en compu: ya tiene menú arriba */
   body.has-dock .pie{padding-bottom:48px;}
 
+  /* ---------- Animaciones ---------- */
+  .fant{animation:asoma 6s ease-in-out infinite;}
+  @keyframes asoma{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-16px) rotate(1deg);}}
+  .final-box img{animation:fanta-flota 5.5s ease-in-out infinite;}
+  .escena .lap, .escena .cel{transition:translate .6s cubic-bezier(.2,.8,.2,1);}
+  .pantallas li:hover .cel{transform:translateY(-10px) rotate(-1.5deg);}
+  .pantallas li:nth-child(even):hover .cel{transform:translateY(-10px) rotate(1.5deg);}
+  .fila:hover .fila-img{transform:scale(1.015);}
+  .fila:hover .fila-img .cel{transform:translateY(4%) rotate(-2deg);}
+  .fila:hover .fila-img.foto img{transform:scale(1.05);}
+  .plan{border-radius:18px; margin:0 -20px; padding-left:20px; padding-right:20px;}
+  .plan:hover{background-color:rgba(20,20,20,.045);}
+  .plan:hover .precio{color:var(--studio-red);}
+  .precio{transition:color .25s ease;}
+  .paso h3{transition:color .25s ease;}
+  .paso:hover h3{color:var(--warm);}
+  .lab .lista li:hover{transform:translateX(8px);}
+  .tres .cel{transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+  .tres:hover .cel:nth-child(1){transform:translateX(-14px) rotate(-5deg);}
+  .tres:hover .cel:nth-child(2){transform:translateY(-52px);}
+  .tres:hover .cel:nth-child(3){transform:translateX(14px) rotate(5deg);}
+  .faq summary:hover{color:var(--warm);}
+  .b-pri svg{transition:transform .3s ease;}
+  .b-pri:hover svg{transform:rotate(-12deg) scale(1.1);}
+  @media (prefers-reduced-motion: reduce){
+    .fant, .final-box img{animation:none;}
+    .fila:hover .fila-img, .fila:hover .fila-img .cel, .fila:hover .fila-img.foto img, .tres:hover .cel, .pantallas li:hover .cel{transform:none;}
+  }
+
   @media (max-width:900px){
     section{padding:80px 0;}
     .c{padding:0 20px;}
     .hd .c{height:72px;}
     .hd .brand img{height:42px;}
-    .hd .brand img.brand-ghost{height:38px !important;}
     .hd nav{display:none;}
     .hd .b{margin-left:auto;}
     .hero{padding:40px 0 72px;}
@@ -275,7 +302,7 @@
     .filas{gap:72px; margin-top:48px;}
     .pasos{grid-template-columns:1fr; border-top:0;}
     .paso, .paso + .paso{padding:24px 0; border-left:0; border-top:1px solid var(--line);}
-    .plan{grid-template-columns:1fr; gap:18px; padding:32px 0;}
+    .plan{grid-template-columns:1fr; gap:18px; padding:32px 16px; margin:0 -16px;}
     .plan .b{width:100%;}
     .letra{grid-template-columns:1fr; gap:20px;}
     .final-box{grid-template-columns:1fr; gap:24px; padding:40px 28px; text-align:left;}
@@ -298,7 +325,7 @@
 
 <header class="hd">
   <div class="c">
-    <a class="brand" href="index.html"><img class="brand-ghost" src="img/lilghost-icono.svg" alt="" width="40" height="45"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
     <nav aria-label="Secciones">
       <a href="#trabajo">Trabajo</a>
       <a href="#servicios">Servicios</a>
@@ -546,6 +573,18 @@
 <script>
   // Línea bajo el encabezado al bajar.
   (function(){ var h=document.querySelector('.hd'); function r(){ h.classList.toggle('is-floating', scrollY>8); } addEventListener('scroll', r, {passive:true}); r(); })();
+</script>
+<script>
+  // La compu y el cel se mueven tantito con el mouse.
+  (function(){
+    var e=document.querySelector('.escena'); if(!e || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var lap=e.querySelector('.lap'), cel=e.querySelector('.cel');
+    document.querySelector('.hero').addEventListener('pointermove', function(ev){
+      var x=ev.clientX/innerWidth-.5, y=ev.clientY/innerHeight-.5;
+      lap.style.translate=(x*-12)+'px '+(y*-8)+'px'; cel.style.translate=(x*18)+'px '+(y*12)+'px';
+    });
+    document.querySelector('.hero').addEventListener('pointerleave', function(){ lap.style.translate=cel.style.translate=''; });
+  })();
 </script>
 <script src="configurador.js" defer></script>
 <script src="dock.js" defer></script>
