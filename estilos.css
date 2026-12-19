@@ -27,7 +27,7 @@
   --sk1: #e6e3d9;
   --sk2: #f3f1ea;
   --logo-filter: none;
-  --grain-op: .35;
+  --grain-op: .18;
   color-scheme: light;
   --border: 2.5px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
@@ -51,7 +51,7 @@
   --sk1: #262626;
   --sk2: #303030;
   --logo-filter: invert(1);
-  --grain-op: .55;
+  --grain-op: .22;
   --shadow: 5px 5px 0 #000;
   --shadow-sm: 3px 3px 0 #000;
   color-scheme: dark;
@@ -62,8 +62,9 @@ html,body{margin:0; padding:0;}
 html{scroll-behavior:smooth; overflow-x:clip;}
 body{
   min-height:100vh;
-  font-family:'Space Grotesk', system-ui, sans-serif;
+  font-family:'Inter', system-ui, sans-serif;
   font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
   color:var(--ink);
   background-color:var(--bg);
   overflow-x:clip;
@@ -234,13 +235,13 @@ body.has-dock .wrap{padding-bottom:130px;}
   line-height:.98;
   margin:0;
 }
-.hand{font-family:'Caveat Brush', cursive; font-weight:400;}
-.mono{font-family:'Space Mono', ui-monospace, monospace;}
+.hand{font-family:'Space Grotesk', sans-serif; font-weight:500; letter-spacing:-.01em;}
+.mono{font-family:'Inter', system-ui, sans-serif;}
 .marker{
   background:linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
   padding:0 .08em;
 }
-.lead{font-family:'Space Mono', ui-monospace, monospace; font-size:15.5px; line-height:1.65; color:var(--ink-soft); max-width:520px;}
+.lead{font-family:'Inter', system-ui, sans-serif; font-size:17px; line-height:1.6; color:var(--ink-soft); max-width:520px;}
 
 .section-head{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin:0 0 22px;}
 .section-head h2{font-size:clamp(28px,4vw,40px);}

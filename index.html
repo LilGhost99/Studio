@@ -5,205 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
 <script>
-  // Tema guardado antes de pintar, para que no parpadee. Si nunca se eligió: oscuro.
   (function(){ var t; try{ t = localStorage.getItem('lg-tema'); }catch(e){}
     document.documentElement.dataset.theme = t || 'dark'; })();
 </script>
-<title>LilGhost Studio — Páginas, citas y tarjetas para tu negocio</title>
-<meta name="description" content="Páginas con citas en línea, tarjetas de sellos y exhibidores NFC para negocios de Pachuca. Precios claros y demo gratis.">
+<title>LilGhost Studio — Páginas con citas para tu negocio</title>
+<meta name="description" content="Páginas con citas en línea, tarjetas de sellos y exhibidores NFC para negocios de Pachuca. Demo gratis antes de pagar.">
 <link rel="icon" href="img/lilghost-icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <style>
-  /* ================= Portada estilo collage ================= */
-  :root{--acc:var(--violet);} :root[data-theme="dark"]{--acc:var(--warm);}
-  :root{--cta:var(--violet);} :root[data-theme="dark"]{--cta:var(--lime);}
-  .arma li:nth-child(2)::before{background:var(--studio-red); color:#fff;}
-  .arma li:nth-child(3)::before{background:var(--violet); color:#fff;}
-  .sec-h h2 .dd.r{color:var(--studio-red);} .sec-h h2 .dd.v{color:var(--violet);}
-  .dd{display:block; color:var(--ink); pointer-events:none;}
-
-  /* Encabezado: logo, menú en máquina de escribir y WhatsApp */
-  .top{display:flex; align-items:center; gap:28px; padding:6px 0 0; position:relative; z-index:5;}
-  .top .brand img{height:54px; filter:var(--logo-filter);}
-  .top nav{display:flex; gap:30px; margin:0 auto;}
-  .top nav a{font:400 14px 'Space Mono',monospace; text-decoration:none; padding:8px 0; border-bottom:2px solid transparent;}
-  .top nav a:hover, .top nav a[aria-current]{border-color:currentColor;}
-  .top .wa{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:700; font-size:15px; text-decoration:none;}
-  .top .wa svg{width:19px; height:19px;}
-
-  /* Hero */
-  .hero2{display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr); align-items:center; gap:10px; padding:34px 0 40px; position:relative;}
-  .hero2 .t{position:relative; z-index:3;}
-  .hero2 .t > .dd{width:44px; margin:0 0 14px 6px;}
-  .hero2 h1{font:700 clamp(56px, 7.2vw, 104px)/.9 'Space Grotesk',sans-serif; letter-spacing:-.055em; margin:0 0 30px; width:max-content; max-width:100%;}
-  .hero2 h1 em{font-style:italic; position:relative; display:inline-block;}
-  .hero2 h1 em .dd{position:absolute; left:0; bottom:-.3em; width:100%; color:var(--studio-red);}
-  .hero2 .lead{margin:0 0 30px; max-width:440px;}
-  .acciones{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
-  .cta-oval{position:relative; display:inline-flex; align-items:center; gap:8px; padding:16px 30px; color:var(--cta); text-decoration:none; font:400 27px 'Caveat Brush',cursive;}
-  .cta-oval svg.o{position:absolute; inset:-4px -8px; width:calc(100% + 16px); height:calc(100% + 8px); overflow:visible;}
-  .cta-oval svg.a{width:22px; height:22px;}
-  .cta-oval:hover svg.o path{stroke-width:4.5;}
-  .link-mono{font:400 14px 'Space Mono',monospace; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px;}
-  .hero2 .t .lines{position:absolute; left:46%; bottom:-58px; width:46px; transform:rotate(-14deg);}
-
-  .collage{position:relative; aspect-ratio:1/1.02; z-index:1;}
-  .collage > *{position:absolute; display:block;}
-  .c-tubo{left:-6%; top:6%; width:66%;}
-  .c-fant{right:1%; top:-3%; width:54%; transform:rotate(4deg); z-index:2;}
-  .c-half{left:24%; bottom:-1%; width:43%; transform:rotate(-9deg); z-index:3;}
-  .c-stk{left:0; bottom:13%; width:20%; transform:rotate(-10deg); z-index:4; filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);}
-  .collage .s1{left:4%; top:2%; width:40px;}
-  .collage .s2{right:2%; bottom:6%; width:54px; color:var(--off);}
-  .collage .s3{right:30%; bottom:2%; width:66px; color:var(--studio-red);}
-  .c-nota{right:4%; top:66%; z-index:5; font:400 26px 'Caveat Brush',cursive; color:var(--acc); transform:rotate(-6deg); text-align:right; line-height:1;}
-
-  /* Cinta */
-  .cinta{position:relative; left:50%; width:100vw; margin:30px 0 90px -50vw; background:var(--violet); color:var(--off); transform:rotate(-1.6deg); overflow:hidden;}
-  .cinta-track{display:flex; width:max-content; animation:marquee 32s linear infinite;}
-  .cinta span{font:700 24px 'Space Grotesk',sans-serif; letter-spacing:-.01em; padding:14px 0; white-space:nowrap;}
-  .cinta b{padding:0 22px; color:var(--warm);}
-  @keyframes marquee{to{transform:translateX(-50%);}}
-
-  /* Encabezado de sección manuscrito */
-  .sec-h{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 26px;}
-  .sec-h h2{margin:0; font:400 clamp(48px, 6vw, 72px)/.9 'Caveat Brush',cursive; letter-spacing:0; position:relative;}
-  .sec-h h2 .dd{position:absolute; left:2%; bottom:-.42em; width:62%; color:var(--acc);}
-  .sec-h h2{padding-bottom:.12em;}
-  .sec-h p{margin:0 0 6px; font:400 14px/1.5 'Space Mono',monospace; color:var(--ink-soft); max-width:360px;}
-  .ver{display:inline-flex; align-items:center; gap:8px; font:400 14px 'Space Mono',monospace; text-decoration:none; padding-bottom:6px; border-bottom:2px solid currentColor; white-space:nowrap;}
-  .ver svg{width:16px; height:16px;}
-  section.bloque{margin-bottom:110px; position:relative;}
-
-  /* Mosaico de proyectos */
-  .mosaico{display:grid; grid-template-columns:1.2fr 1fr 1fr; grid-template-rows:250px 250px; gap:20px; position:relative;}
-  .tile{position:relative; display:block; overflow:hidden; border-radius:22px; text-decoration:none; color:#141414; isolation:isolate;}
-  .tile:nth-child(1){grid-column:1; grid-row:1 / 3; background:var(--off); transform:rotate(-1.2deg);}
-  .tile:nth-child(2){grid-column:2; grid-row:1; background:var(--warm);}
-  .tile:nth-child(3){grid-column:2; grid-row:2; background:var(--studio-red); transform:rotate(1.4deg);}
-  .tile:nth-child(4){grid-column:3; grid-row:1 / 3; background:var(--violet); color:var(--off); transform:rotate(1deg);}
-  .tile img.sc{position:absolute; display:block; border:2.5px solid #141414; transition:transform .4s cubic-bezier(.2,.8,.2,1);}
-  .tile:hover img.sc{transform:translateY(-8px) rotate(var(--r2,0deg));}
-  .tile .tag{position:absolute; left:18px; bottom:16px; z-index:3; display:flex; flex-direction:column; gap:2px; padding:9px 13px; background:#141414; color:var(--off); border-radius:12px; max-width:calc(100% - 36px);}
-  .tile .tag b{font:700 16px 'Space Grotesk',sans-serif; letter-spacing:-.01em;}
-  .tile .tag span{font:400 12px 'Space Mono',monospace; opacity:.8;}
-  .t-lap{left:9%; top:16%; width:100%; border-radius:12px; transform:rotate(-4deg); --r2:-4deg; box-shadow:10px 12px 0 rgba(0,0,0,.18);}
-  .t-cel{width:46%; border-radius:22px; aspect-ratio:375/812; object-fit:cover; object-position:top;}
-  .tile:nth-child(1) .dd{position:absolute; left:20px; top:18px; width:38px; color:#141414; z-index:2;}
-  .tile:nth-child(2) .t-cel{right:10%; top:12%; transform:rotate(8deg); --r2:8deg;}
-  .tile:nth-child(3) .t-cel{right:12%; top:10%; transform:rotate(-7deg); --r2:-7deg;}
-  .tile:nth-child(4) .t-cel.a{left:8%; top:8%; width:52%; transform:rotate(-8deg); --r2:-8deg;}
-  .tile:nth-child(4) .t-cel.b{right:4%; top:26%; width:52%; transform:rotate(7deg); --r2:7deg; z-index:2;}
-  .mosaico > .dd.g{position:absolute; right:-28px; bottom:-34px; width:64px; z-index:4;}
-  .mosaico > .dd.z{position:absolute; left:52%; bottom:-46px; width:74px; z-index:4; color:var(--studio-red);}
-
-  /* Lo que hago: tarjetas inclinables en oscuro */
-  .bloque .tilt-grid{margin-bottom:0;}
-  .bloque .tilt-card{border-width:2px; box-shadow:none; border-radius:22px;}
-  .bloque .tilt-card:hover{box-shadow:none;}
-  .bloque .tilt-card h3{font-weight:700; letter-spacing:-.02em;}
-  .bloque .tilt-card p{font-family:'Space Mono',monospace; font-size:13px; line-height:1.55;}
-  .bloque .tilt-card .tilt-go{text-decoration-color:var(--acc);}
-  :root[data-theme="dark"] .bloque .tilt-card .tilt-circle{background:var(--violet); opacity:.35;}
-
-  /* Constructor en vivo (viene de la portada anterior) */
-  .builder{
-    --bw:3px;
-    position:relative; isolation:isolate;
-    background:var(--paper); border:var(--border); border-radius:20px; box-shadow:8px 8px 0 var(--ink);
-    overflow:hidden; user-select:none;
-    transform:rotate(1.2deg);
+  /* ============ Portada LilGhost Studio ============ */
+  :root{
+    --s1:#1B1B1A; --s2:#232321; --line:rgba(242,240,232,.12); --mute:#A6A39A;
+    --pri:var(--warm); --on-pri:#141414;
   }
-  .b-bar{display:flex; align-items:center; gap:7px; padding:10px 12px; border-bottom:var(--border); background:var(--yellow-soft); color:#111;}
-  .b-bar > i{width:12px; height:12px; border-radius:50%; border:2px solid #111; background:#fff; flex:none;}
-  .b-bar > i:nth-child(1){background:#FF5FA2;} .b-bar > i:nth-child(2){background:#FBBC05;} .b-bar > i:nth-child(3){background:#34A853;}
-  .b-url{flex:1; min-width:0; margin-left:6px; padding:4px 10px; background:#fff; border:2px solid #111; border-radius:8px; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .b-url::before{content:"🔒 "; font-size:10px;}
-  .b-pub{flex:none; padding:5px 12px; border:2px solid #111; border-radius:8px; background:#111; color:#fff; font:700 12px 'Space Grotesk',sans-serif; transition:background .2s ease, color .2s ease;}
-  .b-pub.hecho{background:var(--green); color:#111;}
-  .b-pub.hecho::before{content:"✓ ";}
-  .b-body{display:grid; grid-template-columns:112px 1fr; min-height:400px;}
-  .b-side{display:flex; flex-direction:column; gap:8px; padding:14px 10px; border-right:2px dashed color-mix(in srgb, var(--ink) 30%, transparent);}
-  .b-side small{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:2px 2px 0;}
-  .b-chip{display:flex; align-items:center; gap:7px; padding:7px 8px; border:2px solid var(--ink); border-radius:10px; background:var(--bg); font-size:12px; font-weight:700; transition:transform .12s ease, background .12s ease;}
-  .b-chip svg{width:15px; height:15px; flex:none;}
-  .b-chip.press{transform:scale(.94); background:var(--yellow-soft); color:#111;}
-  .b-sw{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;}
-  .b-sw i{width:22px; height:22px; border-radius:50%; border:2px solid var(--ink); background:var(--c); transition:box-shadow .15s ease;}
-  .b-sw i.sel{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--ink);}
+  :root:not([data-theme="dark"]){ --s1:#FFFFFF; --s2:#F7F5EE; --line:rgba(20,20,20,.12); --mute:#5E5B53; }
+  body{font-size:16.5px; line-height:1.6;}
+  main img, .pie img, .hd img{height:auto;}
+  .c{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-.03em; margin:0; color:var(--ink);}
+  h2{font-size:clamp(34px,4.2vw,52px); line-height:1.02;}
+  .sub{color:var(--mute); font-size:18px; line-height:1.55; max-width:560px; margin:18px 0 0;}
+  section{padding:112px 0;}
+  section + section{border-top:1px solid var(--line);}
 
-  /* La página que se va armando */
-  .b-page{
-    --ac:#9CA3AF; --pf:#F6F7F9; --pt:#111114; --pt2:#5B5B66; --pc:#ffffff; --pl:rgba(0,0,0,.08);
-    position:relative; display:flex; flex-direction:column; gap:12px; padding:14px 16px 18px;
-    background:var(--pf); color:var(--pt);
-    transition:background .5s ease, color .5s ease, opacity .4s ease, transform .4s ease;
-    font-family:'Space Grotesk',sans-serif;
-  }
-  .b-page[data-fondo="oscuro"]{--pf:#0E0E11; --pt:#F4F4F5; --pt2:#A1A1AA; --pc:#1A1A20; --pl:rgba(255,255,255,.1);}
-  .b-page[data-fondo="claro"]{--pf:#FFFFFF;}
-  .b-page[data-fondo="crema"]{--pf:#FBF3E8; --pc:#FFFFFF;}
-  .b-page.sale{opacity:0; transform:scale(.97);}
-  .b-nav{display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--pl); min-height:34px;}
-  .b-logo{width:24px; height:24px; border-radius:7px; background:var(--ac); flex:none; transition:background .4s ease;}
-  .b-name{font:800 14px 'Space Grotesk',sans-serif; min-width:60px; white-space:nowrap;}
-  .b-links{margin-left:auto; display:flex; gap:6px;}
-  .b-links i{width:22px; height:5px; border-radius:3px; background:var(--pl);}
-  .typing::after{content:""; display:inline-block; width:2px; height:1em; margin-left:2px; vertical-align:-2px; background:currentColor; animation:caret .7s steps(1) infinite;}
-  @keyframes caret{50%{opacity:0;}}
+  /* Botones */
+  .b{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border-radius:999px; font:600 16px 'Inter',sans-serif; text-decoration:none; white-space:nowrap; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;}
+  .b svg{width:19px; height:19px; flex:none;}
+  .b-pri{background:var(--pri); color:var(--on-pri);}
+  .b-pri:hover{background:#F2CD63;}
+  .b-sec{border:1.5px solid var(--line); color:var(--ink);}
+  .b-sec:hover{border-color:var(--ink);}
+  .b:active{transform:scale(.98);}
 
-  .b-slot{position:relative; border:2px dashed color-mix(in srgb, var(--pt) 22%, transparent); border-radius:12px; min-height:var(--mh, 40px); transition:border-color .2s ease, background .2s ease;}
-  .b-slot.hint{border-color:var(--blue); background:color-mix(in srgb, var(--blue) 10%, transparent);}
-  .b-slot > *{opacity:0; transform:scale(.9) translateY(6px); transition:opacity .35s ease, transform .45s cubic-bezier(.3,1.5,.5,1);}
-  .b-slot.on{border-color:transparent;}
-  .b-slot.on > *{opacity:1; transform:none;}
-  .b-slot[data-k="titulo"]{--mh:66px;}
-  .b-h{margin:0; font:800 26px/1.02 'Space Grotesk',sans-serif; letter-spacing:-.02em; min-height:2.04em;}
-  .b-slot[data-k="boton"]{--mh:38px; align-self:flex-start; min-width:150px;}
-  .b-btn{display:inline-block; padding:9px 16px; border-radius:999px; background:var(--ac); color:#111; font-weight:800; font-size:13px; transition:background .4s ease;}
-  .b-page[data-fondo="neutro"] .b-btn{color:#fff;}
-  .b-slot[data-k="fotos"]{--mh:72px;}
-  .b-fotos{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
-  .b-fotos i{aspect-ratio:4/3; border-radius:10px; background:linear-gradient(135deg, color-mix(in srgb, var(--ac) 70%, var(--pf)), color-mix(in srgb, var(--ac) 25%, var(--pf))); position:relative; overflow:hidden; transition:background .4s ease;}
-  .b-fotos i::after{content:""; position:absolute; left:18%; right:18%; bottom:-10%; height:55%; border-radius:50% 50% 0 0; background:color-mix(in srgb, var(--pt) 18%, transparent);}
-  .b-fotos i::before{content:""; position:absolute; width:22%; aspect-ratio:1; border-radius:50%; top:18%; right:18%; background:color-mix(in srgb, var(--pf) 70%, transparent);}
-  .b-slot[data-k="citas"]{--mh:58px;}
-  .b-citas{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:var(--pc); font-size:12px; font-weight:700;}
-  .b-citas .dias{display:flex; gap:5px;}
-  .b-citas .dias span{width:26px; height:30px; border-radius:7px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:9px; line-height:1.1; color:var(--pt2); border:1px solid var(--pl);}
-  .b-citas .dias span b{font-size:12px; color:var(--pt);}
-  .b-citas .dias span.si{background:var(--ac); border-color:var(--ac); color:#111;} .b-citas .dias span.si b{color:#111;}
-  .b-citas .hora{margin-left:auto; padding:5px 9px; border-radius:999px; border:1.5px solid var(--ac); white-space:nowrap;}
+  /* Encabezado */
+  .hd{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color .3s ease;}
+  .hd.is-floating{border-color:var(--line);}
+  .hd .c{display:flex; align-items:center; gap:40px; height:76px;}
+  .hd .brand img{height:38px; width:auto; display:block; filter:var(--logo-filter);}
+  .hd nav{display:flex; gap:32px; margin-left:auto;}
+  .hd nav a{font-size:15.5px; font-weight:500; color:var(--mute); text-decoration:none; transition:color .2s ease;}
+  .hd nav a:hover{color:var(--ink);}
+  .hd .b{min-height:44px; padding:0 18px; font-size:15px;}
 
-  /* Cursor, bloque arrastrado y aviso */
-  .b-cursor, .b-drag{position:absolute; left:0; top:0; z-index:5; pointer-events:none; transition-property:transform; transition-timing-function:cubic-bezier(.45,.05,.25,1);}
-  .b-cursor{opacity:0; transition:transform .5s cubic-bezier(.45,.05,.25,1), opacity .3s ease;}
-  .builder.vivo .b-cursor{opacity:1;}
-  .b-cursor svg{display:block; width:22px; height:22px; filter:drop-shadow(1px 2px 0 rgba(0,0,0,.25)); transition:transform .12s ease;}
-  .b-cursor.click svg{transform:scale(.82);}
-  .b-cursor span{position:absolute; left:16px; top:18px; display:flex; align-items:center; gap:4px; padding:3px 8px 3px 5px; border-radius:999px; background:var(--pink); color:#111; border:2px solid #111; font:700 11px 'Space Grotesk',sans-serif; white-space:nowrap;}
-  .b-cursor span img{width:14px; height:14px;}
-  .b-cursor span{width:max-content;}
-  .b-drag{display:flex; align-items:center; gap:7px; padding:7px 9px; border:2px solid #111; border-radius:10px; background:var(--yellow-soft); color:#111; font-size:12px; font-weight:700; box-shadow:4px 4px 0 #111; opacity:0; rotate:-4deg;}
-  .b-drag svg{width:15px; height:15px;}
-  .b-drag.on{opacity:1;}
-  .b-toast{position:absolute; z-index:4; left:50%; bottom:14px; translate:-50% 16px; padding:8px 14px; border:2px solid #111; border-radius:999px; background:var(--green); color:#111; font-weight:800; font-size:13px; box-shadow:3px 3px 0 #111; opacity:0; transition:opacity .3s ease, translate .4s cubic-bezier(.3,1.6,.5,1); white-space:nowrap;}
-  .b-toast.on{opacity:1; translate:-50% 0;}
-  .b-nota{position:absolute; right:-8px; top:-40px; font-size:24px; color:var(--blue); transform:rotate(4deg); white-space:nowrap;}
-  .hero-builder{position:relative;}
+  /* Portada */
+  .hero{padding:72px 0 104px; border:0;}
+  .hero .c{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:64px; align-items:center;}
+  .hero h1{font-size:clamp(44px,5.4vw,72px); line-height:1; letter-spacing:-.04em; max-width:12ch;}
+  .hero .sub{font-size:19px; margin-top:24px; max-width:500px;}
+  .hero .acc{display:flex; gap:12px; flex-wrap:wrap; margin-top:36px;}
+  .hero .nota{display:flex; align-items:center; gap:10px; margin-top:28px; font-size:14.5px; color:var(--mute);}
+  .hero .nota i{width:8px; height:8px; border-radius:50%; background:var(--lime); flex:none;}
 
+  .escena{position:relative; padding:64px 0 40px 40px;}
+  .lap{position:relative; z-index:2;}
+  .lap .pant{background:#0A0A0A; border:1px solid rgba(255,255,255,.14); border-radius:16px 16px 6px 6px; padding:10px; box-shadow:0 40px 80px -30px rgba(0,0,0,.7);}
+  .lap .pant img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:7px;}
+  .lap .base{height:14px; margin:0 -6%; background:linear-gradient(#3A3A38,#232321); border-radius:0 0 14px 14px;}
+  .cel{position:absolute; z-index:3; left:0; bottom:0; width:31%; padding:7px; background:#0A0A0A; border:1px solid rgba(255,255,255,.16); border-radius:30px; box-shadow:0 30px 60px -20px rgba(0,0,0,.75);}
+  .cel img{display:block; width:100%; aspect-ratio:375/812; object-fit:cover; object-position:top; border-radius:24px;}
+  .fant{position:absolute; z-index:1; right:7%; top:-2px; width:23%; transform:rotate(-4deg);}
 
-  .builder{transform:rotate(-1deg); box-shadow:10px 10px 0 var(--violet); border-width:2.5px;}
-  .arma{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:56px; align-items:center;}
-  .arma .sec-h{flex-direction:column; align-items:flex-start;}
-  .arma ol{margin:0; padding:0; list-style:none; display:grid; gap:14px; counter-reset:p;}
-  .arma li{counter-increment:p; display:flex; gap:14px; align-items:baseline; font:400 14.5px/1.5 'Space Mono',monospace; color:var(--ink-soft);}
-  .arma li::before{content:counter(p); flex:none; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--warm); color:#141414; font:700 15px 'Space Grotesk',sans-serif; transform:translateY(-2px);}
-  .arma li b{color:var(--ink); font-family:'Space Grotesk',sans-serif; font-size:17px;}
+  /* Caso real */
+  .caso .top{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-bottom:52px;}
+  .caso .top .sub{margin:14px 0 0;}
+  .pantallas{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin:0; padding:0; list-style:none;}
+  .pantallas li{display:flex; flex-direction:column; gap:16px;}
+  .pantallas .cel{position:static; width:auto; max-width:230px; box-shadow:none;}
+  .pantallas b{display:block; font:600 17px 'Space Grotesk',sans-serif; letter-spacing:-.01em;}
+  .pantallas span{display:block; color:var(--mute); font-size:14.5px; line-height:1.45; margin-top:2px;}
 
+  /* Lo que hace por tu negocio */
+  .filas{display:grid; gap:96px; margin-top:64px;}
+  .fila{display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center;}
+  .fila:nth-child(even) .fila-img{order:2;}
+  .fila-img{position:relative; border-radius:24px; overflow:hidden; aspect-ratio:5/4; display:flex; align-items:center; justify-content:center;}
+  .fila-img.amar{background:var(--warm);}
+  .fila-img.rojo{background:var(--studio-red);}
+  .fila-img.foto img{width:100%; height:100%; object-fit:cover;}
+  .fila-img .cel{position:relative; width:36%; transform:translateY(14%);}
+  .fila h3{font-size:clamp(28px,3vw,38px); line-height:1.05;}
+  .fila p{color:var(--mute); font-size:17.5px; margin:16px 0 0; max-width:460px;}
+  .fila ul{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:10px;}
+  .fila li, .plan-c li{display:flex; gap:12px; align-items:flex-start; font-size:15.5px;}
+  .fila li svg, .plan-c li svg{width:18px; height:18px; flex:none; margin-top:3px; color:var(--warm);}
+  .fila .mas{display:inline-block; margin-top:26px; font-weight:600; color:var(--ink); text-underline-offset:5px; text-decoration-thickness:1.5px;}
+
+  /* Cómo trabajamos */
+  .pasos{display:grid; grid-template-columns:repeat(3,1fr); margin-top:56px; border-top:1px solid var(--line);}
+  .paso{padding:32px 32px 0 0;}
+  .paso + .paso{padding-left:32px; border-left:1px solid var(--line);}
+  .paso small{display:block; font-size:14px; font-weight:600; color:var(--warm); margin-bottom:14px;}
+  .paso h3{font-size:24px; line-height:1.15;}
+  .paso p{color:var(--mute); margin:10px 0 0; font-size:16px;}
+
+  /* Configurador */
   /* ---------- Configurador ---------- */
   #configurador{margin-bottom:96px; scroll-margin-top:20px;}
   .cfg{display:grid; grid-template-columns:1fr minmax(260px, 330px); gap:44px; align-items:center;}
@@ -271,261 +169,232 @@
 
 
   #configurador .section-head{display:none;}
-  .cfg-panel{border-width:2px; box-shadow:none;}
-  .cfg-phone{box-shadow:10px 10px 0 var(--studio-red);}
+  .cfg{margin-top:56px; gap:64px;}
+  .cfg-panel{background:var(--s1); border:1px solid var(--line); border-radius:24px; box-shadow:none; padding:32px;}
+  .cfg-panel input[type=text]{border:1.5px solid var(--line); background:var(--bg); font-family:'Inter',sans-serif; border-radius:14px;}
+  .opciones label{border:1.5px solid var(--line); background:transparent; font-size:15px; font-weight:500;}
+  .opciones input:checked + label{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .opciones.swatches label{border:2px solid transparent; background:var(--sw);}
+  .opciones.swatches .libre{background:conic-gradient(#EF4444,#F59E0B,#A3E635,#22D3EE,#6366F1,#EC4899,#EF4444);}
+  .cfg-panel .btn-green{border:0; box-shadow:none; border-radius:999px; background:var(--pri); color:var(--on-pri); min-height:52px; font-weight:600;}
+  .cfg-panel .btn-green svg{color:var(--on-pri);}
+  .cfg-panel .btn-green:hover{transform:none; box-shadow:none; background:#F2CD63;}
+  .cfg-phone{border:1px solid rgba(255,255,255,.16); box-shadow:0 40px 80px -30px rgba(0,0,0,.7);}
   .cfg-vista .hand{display:none;}
+  .cfg-titulo, .cfg-nom, .cfg-ini{font-family:'Space Grotesk',sans-serif;}
 
-  /* Marca + tarjeta de papel rasgado */
-  .marca{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px; align-items:center;}
-  .marca-l{display:grid; grid-template-columns:auto 1fr; gap:34px; align-items:center;}
-  .fanta{position:relative; width:180px;}
-  .fanta img{width:100%; display:block; transform:rotate(-4deg);}
-  .fanta .dd{position:absolute; left:-30px; top:-20px; width:44px; transform:rotate(-30deg);}
-  .marca h2{font:700 clamp(40px,4.6vw,58px)/.92 'Space Grotesk',sans-serif; letter-spacing:-.045em; margin:0 0 18px; position:relative; display:inline-block;}
-  .marca h2 .dd{position:absolute; left:0; bottom:-.42em; width:80%; color:var(--acc);}
-  .marca p{font:400 14.5px/1.6 'Space Mono',monospace; color:var(--ink-soft); margin:0 0 22px; max-width:460px;}
-  .btn-out{display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border:2px solid var(--ink); border-radius:999px; font-weight:700; text-decoration:none; font-size:15px;}
-  .btn-out svg{width:17px; height:17px;}
-  .btn-out:hover{background:var(--ink); color:var(--bg);}
-  .papel{position:relative; background:var(--off); color:#141414; padding:46px 40px 44px; clip-path:polygon(0% 1.6%,4% 1.3%,8% 0.5%,12% 3.0%,16% 0.0%,20% 1.8%,24% 3.1%,28% 0.3%,32% 1.9%,36% 2.2%,40% 0.1%,44% 1.3%,48% 2.5%,52% 1.6%,56% 2.5%,60% 0.6%,64% 0.8%,68% 0.4%,72% 1.8%,76% 3.2%,80% 2.1%,84% 2.7%,88% 1.3%,92% 2.6%,96% 0.4%,100% 1.0%,98.3% 0%,98.2% 5%,98.9% 10%,99.8% 15%,99.3% 20%,99.5% 25%,99.3% 30%,98.0% 35%,99.5% 40%,97.8% 45%,97.8% 50%,99.9% 55%,99.1% 60%,98.8% 65%,99.9% 70%,98.9% 75%,97.7% 80%,99.7% 85%,98.5% 90%,99.7% 95%,98.6% 100%,100% 96.9%,96% 99.3%,92% 100.0%,88% 99.7%,84% 98.1%,80% 99.9%,76% 99.7%,72% 98.3%,68% 96.8%,64% 98.5%,60% 98.6%,56% 97.8%,52% 99.7%,48% 98.0%,44% 99.4%,40% 97.9%,36% 96.6%,32% 99.8%,28% 98.1%,24% 97.9%,20% 99.5%,16% 99.1%,12% 96.5%,8% 96.5%,4% 99.6%,0% 97.5%,2.4% 100%,0.6% 95%,1.5% 90%,0.1% 85%,0.9% 80%,1.7% 75%,1.5% 70%,1.9% 65%,0.2% 60%,0.9% 55%,2.2% 50%,1.5% 45%,1.1% 40%,1.0% 35%,2.5% 30%,1.4% 25%,0.0% 20%,2.0% 15%,0.8% 10%,1.1% 5%,0.5% 0%); transform:rotate(1.5deg);}
-  .papel-wrap{position:relative;}
-  .papel-wrap > .dd{position:absolute; right:26px; top:-26px; width:50px; z-index:2; transform:rotate(12deg);}
-  .papel-wrap .cuadros{position:absolute; right:-18px; bottom:-10px; width:46px; height:120px; z-index:-1; background:repeating-conic-gradient(var(--off) 0 25%, #141414 0 50%) 0 0/23px 23px; transform:rotate(4deg);}
-  .papel h3{font:700 34px/1 'Space Grotesk',sans-serif; letter-spacing:-.035em; margin:0 0 12px;}
-  .papel p{margin:0 0 24px; font-size:15.5px; line-height:1.5; color:#3a3a3a;}
-  .campo-wa{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 7px 7px 20px; border:2px solid #141414; border-radius:999px; text-decoration:none; color:#141414; font-weight:500; font-size:15px;}
-  .campo-wa i{flex:none; width:44px; height:44px; border-radius:50%; background:#141414; color:var(--warm); display:flex; align-items:center; justify-content:center;}
-  .campo-wa i svg{width:20px; height:20px;}
-  .campo-wa:hover i{background:var(--violet); color:#fff;}
+  /* Precios */
+  .precios{background:var(--off); color:#141414; border:0;}
+  .precios h2, .precios h3{color:#141414;}
+  .precios .sub{color:#5E5B53;}
+  .planes{margin-top:56px; border-top:1.5px solid #141414;}
+  .plan{display:grid; grid-template-columns:1.25fr .8fr 1.5fr auto; gap:40px; align-items:start; padding:36px 0; border-bottom:1px solid rgba(20,20,20,.14);}
+  .plan-a h3{font-size:24px; line-height:1.15;}
+  .plan-a p{margin:8px 0 0; color:#5E5B53; font-size:15.5px; max-width:300px;}
+  .plan-tag{display:inline-block; margin-top:10px; padding:4px 10px; border-radius:999px; background:#141414; color:var(--off); font-size:12.5px; font-weight:600;}
+  .precio{display:block; font:600 44px/1 'Space Grotesk',sans-serif; letter-spacing:-.03em;}
+  .mes{display:block; margin-top:6px; font-size:14.5px; color:#5E5B53;}
+  .plan-c{list-style:none; margin:0; padding:0; display:grid; gap:9px;}
+  .plan-c li{font-size:15px; color:#2A2A28;}
+  .plan-c li svg{color:var(--studio-red);}
+  .precios .b-pri{background:#141414; color:var(--off);}
+  .precios .b-pri:hover{background:#2A2A28;}
+  .precios .b-sec{border-color:rgba(20,20,20,.25); color:#141414;}
+  .precios .b-sec:hover{border-color:#141414;}
+  .plan .b{min-width:184px;}
+  .letra{display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:48px; font-size:15px; color:#3A3A37;}
+  .letra b{display:block; color:#141414; font-weight:600; margin-bottom:4px;}
+
+  /* Laboratorio */
+  .lab .c{display:grid; grid-template-columns:1fr 1.1fr; gap:72px; align-items:center;}
+  .lab .lista{list-style:none; margin:32px 0 0; padding:0; border-top:1px solid var(--line);}
+  .lab .lista li{display:flex; justify-content:space-between; gap:20px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .lab .lista b{font:600 18px 'Space Grotesk',sans-serif;}
+  .lab .lista span{color:var(--mute); font-size:15px; text-align:right;}
+  .lab .b{margin-top:32px;}
+  .tres{position:relative; display:flex; justify-content:center; gap:20px;}
+  .tres .cel{position:relative; width:30%;}
+  .tres .cel:nth-child(2){transform:translateY(-36px);}
+
+  /* Preguntas */
+  .faq .c{display:grid; grid-template-columns:.8fr 1.2fr; gap:72px;}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq details:first-child{border-top:1px solid var(--line);}
+  .faq summary{list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:24px 0; cursor:pointer; font:600 19px 'Space Grotesk',sans-serif; letter-spacing:-.01em;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary span{position:relative; width:16px; height:16px; flex:none;}
+  .faq summary span::before, .faq summary span::after{content:""; position:absolute; left:0; top:7px; width:16px; height:2px; background:currentColor; transition:transform .25s ease;}
+  .faq summary span::after{transform:rotate(90deg);}
+  .faq details[open] summary span::after{transform:rotate(0);}
+  .faq details p{margin:0 0 24px; color:var(--mute); max-width:560px;}
+  .faq .mas{display:inline-block; margin-top:20px; font-weight:600; color:var(--ink); text-underline-offset:5px;}
+
+  /* Llamado final */
+  .final{padding:0 0 112px; border:0;}
+  .final-box{position:relative; display:grid; grid-template-columns:auto 1fr auto; gap:56px; align-items:center; padding:56px 64px; border-radius:32px; background:var(--violet); color:var(--off); overflow:hidden;}
+  .final-box img{width:150px; display:block; transform:rotate(-6deg);}
+  .final-box h2{color:var(--off); font-size:clamp(32px,3.6vw,46px);}
+  .final-box p{margin:12px 0 0; color:rgba(242,240,232,.82); font-size:17.5px; max-width:480px;}
+  .final-box .b-pri{background:var(--off); color:#141414;}
+  .final-box .b-pri:hover{background:#fff;}
 
   /* Pie */
-  .pie{position:relative; display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:34px; padding:44px 0 70px; margin-top:110px; border-top:2px solid color-mix(in srgb, var(--ink) 14%, transparent);}
-  .pie > img{height:48px; filter:var(--logo-filter);}
-  .pie nav{display:flex; flex-wrap:wrap; column-gap:22px;}
-  .pie nav a{font:400 13px 'Space Mono',monospace; text-decoration:none; min-height:44px; display:inline-flex; align-items:center;}
-  .pie nav a:hover{text-decoration:underline;}
-  .redes{display:flex; gap:10px; padding-left:28px; border-left:2px solid color-mix(in srgb, var(--ink) 25%, transparent);}
-  .redes a{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid var(--ink);}
-  .redes a:hover{background:var(--warm); color:#141414; border-color:var(--warm);}
-  .redes svg{width:20px; height:20px;}
-  .firma{font:400 30px/1 'Caveat Brush',cursive; text-align:right; transform:rotate(-6deg); position:relative; padding-left:28px; border-left:2px solid color-mix(in srgb, var(--ink) 25%, transparent);}
-  .firma .dd{position:absolute; right:0; bottom:-14px; width:90px; color:var(--acc);}
-  .ola{position:relative; left:50%; width:100vw; margin-left:-50vw; height:80px; margin-top:-40px; margin-bottom:-130px; display:block;}
+  .pie{border-top:1px solid var(--line); padding:56px 0 64px;}
+  .pie .c{display:grid; grid-template-columns:1.2fr repeat(3,1fr); gap:40px;}
+  .pie img{height:36px; width:auto; display:block; filter:var(--logo-filter);}
+  .pie p{color:var(--mute); font-size:14.5px; margin:16px 0 0; max-width:280px;}
+  .pie h4{margin:0 0 14px; font-size:14px; font-weight:600; color:var(--ink);}
+  .pie ul{list-style:none; margin:0; padding:0; display:grid; gap:4px;}
+  .pie ul a{display:inline-flex; min-height:34px; align-items:center; color:var(--mute); text-decoration:none; font-size:15px;}
+  .pie ul a:hover{color:var(--ink);}
+  .pie .legal{max-width:none; margin:0; grid-column:1 / -1; padding-top:28px; border-top:1px solid var(--line); color:var(--mute); font-size:13.5px;}
 
-  /* ---------- Tableta y celular ---------- */
-  @media (max-width:960px){
-    .top nav{display:none;}
-    .top{justify-content:space-between;}
-    .hero2{grid-template-columns:1fr; gap:24px; padding-top:20px;}
-    .collage{max-width:560px; width:100%; margin:0 auto;}
-    .arma, .marca, .cfg{grid-template-columns:1fr;}
-    .arma{gap:36px;}
-    .pie{grid-template-columns:1fr 1fr;}
-    .redes, .firma{border-left:0; padding-left:0;}
+  /* La portada no necesita el dock en compu: ya tiene menú arriba */
+  @media (min-width:901px){ .dock{display:none;} body.has-dock{padding-bottom:0;} }
+
+  @media (max-width:900px){
+    section{padding:80px 0;}
+    .c{padding:0 20px;}
+    .hd .c{height:64px;}
+    .hd nav{display:none;}
+    .hd .b{margin-left:auto;}
+    .hero{padding:40px 0 72px;}
+    .hero .c, .lab .c, .faq .c, .cfg{grid-template-columns:1fr; gap:48px;}
+    .caso .top{flex-direction:column; align-items:flex-start; margin-bottom:36px;}
+    .pantallas{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; gap:16px; margin:0 -20px; padding:0 0 8px; scrollbar-width:none;}
+    .pantallas::before, .pantallas::after{content:""; flex:0 0 4px;}
+    .pantallas::-webkit-scrollbar{display:none;}
+    .pantallas li{flex:0 0 58%; scroll-snap-align:start;}
+    .fila{grid-template-columns:1fr; gap:32px;}
+    .fila:nth-child(even) .fila-img{order:0;}
+    .filas{gap:72px; margin-top:48px;}
+    .pasos{grid-template-columns:1fr; border-top:0;}
+    .paso, .paso + .paso{padding:24px 0; border-left:0; border-top:1px solid var(--line);}
+    .plan{grid-template-columns:1fr; gap:18px; padding:32px 0;}
+    .plan .b{width:100%;}
+    .letra{grid-template-columns:1fr; gap:20px;}
+    .final-box{grid-template-columns:1fr; gap:24px; padding:40px 28px; text-align:left;}
+    .final-box img{width:100px;}
+    .final-box .b{width:100%;}
+    .pie .c{grid-template-columns:1fr 1fr;}
+    .pie .c > div:first-child{grid-column:1 / -1;}
+    body.has-dock .pie{padding-bottom:150px;}
+    .cfg-vista{max-width:250px; width:100%; margin:0 auto; order:-1;}
+    .cfg-panel{padding:22px;}
   }
-  @media (max-width:640px){
-    .top .brand img{height:46px;}
-    .top .wa span{display:none;}
-    .top .wa{padding:11px;}
-    .hero2 h1{font-size:clamp(50px, 15vw, 74px);}
-    .hero2 .t .lines{display:none;}
-    .c-nota{font-size:21px;}
-    .cinta span{font-size:19px;}
-    .cinta{margin-bottom:70px;}
-    section.bloque{margin-bottom:84px;}
-    .sec-h{flex-direction:column; align-items:flex-start;}
-    .mosaico{grid-template-columns:1fr 1fr; grid-template-rows:280px 210px 280px;}
-    .tile:nth-child(1){grid-column:1 / 3; grid-row:1;}
-    .tile:nth-child(2){grid-column:1; grid-row:2;}
-    .tile:nth-child(3){grid-column:2; grid-row:2;}
-    .tile:nth-child(4){grid-column:1 / 3; grid-row:3;}
-    .tile:nth-child(2) .t-cel, .tile:nth-child(3) .t-cel{width:62%; right:6%;}
-    .tile:nth-child(4) .t-cel.a, .tile:nth-child(4) .t-cel.b{width:38%;}
-    .tile:nth-child(4) .t-cel.a{left:12%;}
-    .tile .tag{left:12px; bottom:12px; padding:7px 10px;}
-    .tile .tag b{font-size:14px;}
-    .tile .tag span{font-size:11px;}
-    .mosaico > .dd.g{right:-6px; width:48px;}
-    .marca-l{grid-template-columns:1fr;}
-    .fanta{width:130px;}
-    .papel{padding:40px 24px 38px;}
-    .papel-wrap .cuadros{right:-10px;}
-    .pie{grid-template-columns:1fr; gap:22px;}
-    .firma{text-align:left; justify-self:start;}
-    .builder{transform:none; box-shadow:6px 6px 0 var(--violet);}
-    .b-body{grid-template-columns:48px 1fr; min-height:360px;}
-    .b-side{padding:12px 6px; align-items:center;}
-    .b-side small, .b-chip span{display:none;}
-    .b-chip{padding:7px; justify-content:center;}
-    .b-sw{flex-direction:column; align-items:center;}
-    .b-page{padding:12px 12px 16px; gap:10px;}
-    .b-h{font-size:21px;}
-    .b-citas .dias span:nth-child(n+4){display:none;}
-    .cfg-vista{max-width:250px; width:100%; margin:30px auto 0; order:-1;}
-    .cfg-panel{padding:20px;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .cinta-track{animation:none;}
-    .tile img.sc{transition:none;}
+  @media (max-width:520px){
+    .hero .acc .b{width:100%;}
+    .escena{padding:44px 0 24px 22px;}
+    .hd .brand img{height:32px;}
   }
 </style>
 </head>
 <body class="has-dock">
 
-<div class="wrap">
-
-  <header class="top">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="LilGhost Studio, inicio"></a>
+<header class="hd">
+  <div class="c">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="LilGhost Studio, inicio" width="300" height="117"></a>
     <nav aria-label="Secciones">
-      <a href="#proyectos">Proyectos</a>
+      <a href="#trabajo">Trabajo</a>
       <a href="#servicios">Servicios</a>
-      <a href="precios.html">Precios</a>
+      <a href="#precios">Precios</a>
       <a href="laboratorio.html">Laboratorio</a>
-      <a href="preguntas.html">Preguntas</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-    <a class="wa" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg><span>Demo gratis</span></a>
-  </header>
-
-  <section class="hero2" aria-labelledby="titulo">
-    <div class="t">
-      <svg class="dd" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M5 11l30 18M35 11L5 29" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-      <h1 id="titulo">Tu negocio,<br>pero más<br><em>chido.<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></em></h1>
-      <p class="lead">Hago páginas con citas en línea, tarjetas de sellos y exhibidores NFC para que tus clientes te encuentren, aparten solos y regresen.</p>
-      <div class="acciones">
-        <a class="cta-oval" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="o" viewBox="0 0 260 74" preserveAspectRatio="none" aria-hidden="true"><path d="M30 12C90 -2 214 2 246 22c22 16 4 40-46 46C130 76 30 70 12 50 -4 30 20 14 70 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Pide tu demo gratis <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="link-mono" href="precios.html">Ver precios</a>
-      </div>
-      <svg class="dd lines" viewBox="0 0 50 50" aria-hidden="true"><path d="M8 6l6 20M20 4l4 22M32 8l-2 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img class="c-tubo" src="img/collage/tubo.svg" alt="">
-      <img class="c-fant" src="img/lilghost.svg" alt="">
-      <img class="c-half" src="img/collage/halftone.png" alt="">
-      <img class="c-stk" src="img/stickers/monstruo.webp" alt="">
-      <svg class="dd s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M5 11l30 18M35 11L5 29" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-      <svg class="dd s2" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="30" r="25"/><ellipse cx="30" cy="30" rx="11" ry="25"/><path d="M6 22h48M6 38h48M30 5v50"/></g></svg>
-      <svg class="dd s3" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 30L30 8 26 26 60 6 48 32 76 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="c-nota">tócalo con<br>tu celular ↓</span>
-    </div>
-  </section>
-
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta-track">
-      <span>Páginas con citas<b>✦</b>Tarjetas de sellos<b>✦</b>Exhibidores NFC<b>✦</b>Punto de venta<b>✦</b>Demo gratis<b>✦</b></span>
-      <span>Páginas con citas<b>✦</b>Tarjetas de sellos<b>✦</b>Exhibidores NFC<b>✦</b>Punto de venta<b>✦</b>Demo gratis<b>✦</b></span>
-    </div>
+    <a class="b b-pri" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>Pedir demo</a>
   </div>
+</header>
 
-  <section class="bloque" id="proyectos" aria-labelledby="t-proy">
-    <div class="sec-h">
-      <h2 id="t-proy">Proyectos<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
-      <a class="ver" href="laboratorio.html">Ver todos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="mosaico">
-      <a class="tile" href="paginas-web.html">
-        <svg class="dd" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M5 11l30 18M35 11L5 29" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-        <img class="sc t-lap" src="img/proyectos/traffic-compu.jpg" alt="Página de Traffic Barber en computadora" width="1600" height="1000">
-        <span class="tag"><b>Traffic Barber</b><span>página + citas + sellos</span></span>
-      </a>
-      <a class="tile" href="precios.html">
-        <img class="sc t-cel" src="img/proyectos/traffic-tarjeta.jpg" alt="Tarjeta de sellos en el celular" loading="lazy" width="585" height="1266">
-        <span class="tag"><b>Tarjeta de sellos</b><span>premios para que regresen</span></span>
-      </a>
-      <a class="tile" href="paginas-web.html">
-        <img class="sc t-cel" src="img/proyectos/sb-cel.jpg" alt="Demo de página para SB Barber Studio" loading="lazy" width="375" height="812">
-        <span class="tag"><b>SB Barber Studio</b><span>demo de página</span></span>
-      </a>
-      <a class="tile" href="laboratorio.html">
-        <img class="sc t-cel a" src="img/proyectos/dof-cel.jpg" alt="El DOF sin drama en el celular" loading="lazy" width="375" height="812">
-        <img class="sc t-cel b" src="img/proyectos/piso-cel.jpg" alt="Piso de Remates en el celular" loading="lazy" width="375" height="812">
-        <span class="tag"><b>Laboratorio</b><span>DOF sin drama · Piso de Remates</span></span>
-      </a>
-      <svg class="dd g" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="30" r="25"/><ellipse cx="30" cy="30" rx="11" ry="25"/><path d="M6 22h48M6 38h48M30 5v50"/></g></svg>
-      <svg class="dd z" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 30L30 8 26 26 60 6 48 32 76 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-  </section>
-
-  <section class="bloque" id="servicios" aria-labelledby="t-serv">
-    <div class="sec-h">
-      <h2 id="t-serv">Lo que hago<svg class="dd r" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
-      <p>Precios claros y una demo gratis con el nombre de tu negocio antes de pagar nada.</p>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="paginas-web.html">
-        <div class="tilt-head">
-          <h3>Página con citas</h3>
-          <span class="pill-split"><span>Desde</span><span class="new">$1,200</span></span>
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="c">
+      <div>
+        <h1 id="titulo">Tu negocio con página propia y citas en línea.</h1>
+        <p class="sub">Tus clientes apartan su cita solos, juntan sellos para volver y te dejan reseña en Google. Antes de pagar, te mando una demo gratis con el nombre de tu negocio.</p>
+        <div class="acc">
+          <a class="b b-pri" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>Pedir demo gratis</a>
+          <a class="b b-sec" href="#precios">Ver precios</a>
         </div>
-        <p>Tus clientes ven tus servicios y apartan su cita solos, a cualquier hora.</p>
-        <img class="tilt-img" src="img/proyectos/traffic-compu.jpg" alt="" loading="lazy" width="1600" height="1000">
-        <span class="tilt-circle" aria-hidden="true"></span>
-        <span class="tilt-go">Ver más →</span>
-      </a>
-      <a class="tilt-card" href="precios.html">
-        <div class="tilt-head">
-          <h3>Tarjeta de sellos</h3>
-          <span class="pill-split"><span>Desde</span><span class="new">$499</span></span>
-        </div>
-        <p>Tus clientes juntan sellos en su celular y regresan por su premio.</p>
-        <img class="tilt-img tilt-img-tall" src="img/proyectos/traffic-tarjeta.jpg" alt="" loading="lazy" width="585" height="1266">
-        <span class="tilt-circle" aria-hidden="true"></span>
-        <span class="tilt-go">Ver precios →</span>
-      </a>
-      <a class="tilt-card" href="exhibidores.html">
-        <div class="tilt-head">
-          <h3>Exhibidores NFC</h3>
-          <span class="pill-split"><span>Desde</span><span class="ok">$299</span></span>
-        </div>
-        <p>Reseñas de Google, WiFi, WhatsApp o pagos con un toque.</p>
-        <img class="tilt-img" src="img/base-acrilico.jpg" alt="" loading="lazy" width="900" height="900">
-        <span class="tilt-circle" aria-hidden="true"></span>
-        <span class="tilt-go">Ver exhibidores →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="bloque arma" aria-labelledby="t-arma">
-    <div>
-      <div class="sec-h">
-        <h2 id="t-arma">Así se arma<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
+        <p class="nota"><i></i>Te contesto yo directo por WhatsApp.</p>
       </div>
-      <ol>
-        <li><span><b>Me cuentas de tu negocio.</b><br>Servicios, horarios y cómo trabajas, por WhatsApp.</span></li>
-        <li><span><b>Te mando una demo gratis.</b><br>Con tu nombre, tus colores y tus servicios.</span></li>
-        <li><span><b>La publicamos.</b><br>Tu link propio, listo para tus redes y tu Google.</span></li>
-      </ol>
+      <div class="escena">
+        <img class="fant" src="img/lilghost.svg" alt="">
+        <div class="lap"><div class="pant"><img src="img/proyectos/traffic-compu.jpg" alt="Página de Traffic Barber en computadora" width="1600" height="1000"></div><div class="base"></div></div>
+        <div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="Pantalla para apartar cita en Traffic Barber" width="375" height="812"></div>
+      </div>
     </div>
-    <div class="hero-builder">
-      <div class="builder" role="img" aria-label="Animación: un cursor arma una página web paso a paso, con nombre, título, botón, fotos y citas, y la publica.">
-        <div class="b-bar"><i></i><i></i><i></i><span class="b-url">nueva-pagina</span><span class="b-pub">Publicar</span></div>
-        <div class="b-body">
-          <div class="b-side">
-            <small>Bloques</small>
-            <div class="b-chip" data-k="titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg><span>Título</span></div><div class="b-chip" data-k="boton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/></svg><span>Botón</span></div><div class="b-chip" data-k="fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span>Fotos</span></div><div class="b-chip" data-k="citas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Citas</span></div>
-            <small>Color</small>
-            <div class="b-sw"><i data-c="#A3E635" style="--c:#A3E635"></i><i data-c="#F97316" style="--c:#F97316"></i><i data-c="#EC4899" style="--c:#EC4899"></i></div>
-          </div>
-          <div class="b-page" data-fondo="neutro">
-            <div class="b-nav"><span class="b-logo"></span><span class="b-name"></span><span class="b-links"><i></i><i></i><i></i></span></div>
-            <div class="b-slot" data-k="titulo"><p class="b-h"></p></div>
-            <div class="b-slot" data-k="boton"><span class="b-btn">Agenda tu cita</span></div>
-            <div class="b-slot" data-k="fotos"><div class="b-fotos"><i></i><i></i><i></i></div></div>
-            <div class="b-slot" data-k="citas"><div class="b-citas"><span class="dias"><span>LUN<b>20</b></span><span class="si">MAR<b>21</b></span><span>MIÉ<b>22</b></span><span>JUE<b>23</b></span></span><span class="hora">10:30 ✓</span></div></div>
+  </section>
+
+  <section class="caso" id="trabajo" aria-labelledby="t-caso">
+    <div class="c">
+      <div class="top">
+        <div>
+          <h2 id="t-caso">Caso real: Traffic Barber</h2>
+          <p class="sub">Barbería en Real de Toledo. Tiene página propia, citas en línea, tarjeta de sellos y registro de clientes.</p>
+        </div>
+        <a class="b b-sec" href="paginas-web.html">Ver el proyecto</a>
+      </div>
+      <ul class="pantallas">
+        <li><div class="cel"><img src="img/proyectos/traffic-cel-inicio.jpg" alt="Inicio de la página de Traffic Barber" loading="lazy" width="375" height="812"></div><div><b>Página de inicio</b><span>Lo primero que ven sus clientes.</span></div></li>
+        <li><div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="Pantalla de citas" loading="lazy" width="375" height="812"></div><div><b>Citas en línea</b><span>Servicio, día y hora, sin llamar.</span></div></li>
+        <li><div class="cel"><img src="img/proyectos/traffic-tarjeta.jpg" alt="Tarjeta de sellos" loading="lazy" width="585" height="1266"></div><div><b>Tarjeta de sellos</b><span>Premios para que regresen.</span></div></li>
+        <li><div class="cel"><img src="img/proyectos/traffic-cel-registro.jpg" alt="Registro de cliente" loading="lazy" width="375" height="812"></div><div><b>Registro de clientes</b><span>Con su cumpleaños para regalarle algo.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="servicios" aria-labelledby="t-serv">
+    <div class="c">
+      <h2 id="t-serv">Lo que hace por tu negocio</h2>
+      <p class="sub">Tres piezas que funcionan juntas o por separado.</p>
+      <div class="filas">
+        <div class="fila">
+          <div class="fila-img amar"><div class="cel"><img src="img/proyectos/traffic-cel-citas.jpg" alt="" loading="lazy" width="375" height="812"></div></div>
+          <div>
+            <h3>Apartan su cita solos</h3>
+            <p>Tus clientes eligen servicio, día y hora desde su celular, a cualquier hora. Tú ves tu agenda en tu panel y les llega la confirmación por WhatsApp.</p>
+            <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tu propio link para redes, WhatsApp y Google</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Servicios, precios, fotos y ubicación</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Panel con agenda, clientes y números del mes</li></ul>
+            <a class="mas" href="paginas-web.html">Ver páginas web</a>
           </div>
         </div>
-        <div class="b-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L9.6 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><img src="img/lilghost-icono.svg" alt="">LilGhost</span></div>
-        <div class="b-drag"></div>
-        <div class="b-toast">✓ ¡Página publicada!</div>
+        <div class="fila">
+          <div class="fila-img rojo"><div class="cel"><img src="img/proyectos/traffic-tarjeta.jpg" alt="" loading="lazy" width="585" height="1266"></div></div>
+          <div>
+            <h3>Regresan por su premio</h3>
+            <p>Una tarjeta de sellos en el celular, sin descargar ninguna app. Cada visita suma un sello y tú decides el premio.</p>
+            <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sellas escaneando un código QR</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Regalo de cumpleaños automático</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista de clientes con su número</li></ul>
+            <a class="mas" href="precios.html">Ver tarjeta de sellos</a>
+          </div>
+        </div>
+        <div class="fila">
+          <div class="fila-img foto"><img src="img/placa-wifi.jpg" alt="Exhibidor NFC de acrílico con código QR para conectarse al WiFi" loading="lazy" width="900" height="756"></div>
+          <div>
+            <h3>Te dejan reseña con un toque</h3>
+            <p>Un exhibidor de acrílico con tu logo para tu mostrador. Lo tocan con el celular o escanean el QR, y se abre tu Google, tu WiFi o tu WhatsApp.</p>
+            <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funciona en iPhone y Android</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Llega programado y listo para poner</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pago único, sin mensualidad</li></ul>
+            <a class="mas" href="exhibidores.html">Ver exhibidores</a>
+          </div>
+        </div>
       </div>
-    
     </div>
   </section>
 
-  <section class="bloque" aria-labelledby="t-cfg2">
-    <div class="sec-h">
-      <h2 id="t-cfg2">Imagina la tuya<svg class="dd v" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
-      <p>Escribe el nombre de tu negocio, elige color y mira cómo se vería.</p>
+  <section aria-labelledby="t-pasos">
+    <div class="c">
+      <h2 id="t-pasos">Cómo trabajamos</h2>
+      <p class="sub">Sin contratos largos y viendo tu página antes de pagar.</p>
+      <div class="pasos">
+        <div class="paso"><small>Primero</small><h3>Me cuentas de tu negocio</h3><p>Tus servicios, horarios y cómo trabajas, por WhatsApp.</p></div>
+        <div class="paso"><small>Luego</small><h3>Te mando una demo gratis</h3><p>Una primera versión con tu nombre para que la veas en tu celular y me digas qué cambiar.</p></div>
+        <div class="paso"><small>Al final</small><h3>La publicamos</h3><p>Queda con su propio link, lista para tus redes, tu WhatsApp y tu Google.</p></div>
+      </div>
     </div>
+  </section>
+
+  <section aria-labelledby="t-cfg">
+    <div class="c">
+      <h2 id="t-cfg">Mira cómo se vería la tuya</h2>
+      <p class="sub">Escribe el nombre de tu negocio y elige giro y color. Es una muestra: la demo real la armo con tus servicios.</p>
   <div id="configurador" aria-labelledby="t-cfg">
     <div class="section-head">
       <h2 class="display" id="t-cfg">Imagina tu página</h2>
@@ -567,45 +436,95 @@
   </div>
 
 
+    </div>
   </section>
 
-  <section class="bloque marca" aria-labelledby="t-marca">
-    <div class="marca-l">
-      <div class="fanta"><img src="img/lilghost.svg" alt=""></div>
+  <section class="precios" id="precios" aria-labelledby="t-precios">
+    <div class="c">
+      <h2 id="t-precios">Precios</h2>
+      <p class="sub">Los paquetes con mensualidad incluyen un exhibidor NFC.</p>
+      <div class="planes">
+        <div class="plan plan-top">
+        <div class="plan-a"><h3>Página + citas + sellos</h3><span class="plan-tag">El más completo</span><p>Tu página con citas en línea, tarjeta de sellos y panel para ver todo.</p></div>
+        <div class="plan-b"><span class="precio">$1,200</span><span class="mes">+ $249 al mes</span></div>
+        <ul class="plan-c"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Citas en línea con confirmación por WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tarjeta de sellos y promociones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Panel con agenda, clientes y números del mes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Incluye 1 exhibidor NFC</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista en 10 a 15 días</li></ul>
+        <a class="b b-pri" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener">Pedir demo gratis</a>
+      </div><div class="plan">
+        <div class="plan-a"><h3>Tarjeta de sellos</h3><p>Tus clientes juntan sellos en su celular y regresan por su premio.</p></div>
+        <div class="plan-b"><span class="precio">$499</span><span class="mes">+ $149 al mes</span></div>
+        <ul class="plan-c"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin descargar ninguna app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Premios y regalo de cumpleaños que tú eliges</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Panel para sellar escaneando un QR</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Incluye 1 exhibidor NFC</li></ul>
+        <a class="b b-sec" href="precios.html">Ver detalles</a>
+      </div><div class="plan">
+        <div class="plan-a"><h3>Exhibidor NFC</h3><p>Placa de acrílico con tu logo para tu mostrador.</p></div>
+        <div class="plan-b"><span class="precio">$299</span><span class="mes">pago único</span></div>
+        <ul class="plan-c"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Abre tu Google, tu WiFi, tu WhatsApp o tus datos de pago</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Con tu logo y ya programado</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Garantía de 30 días</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exhibidor adicional: $199</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo en 5 a 7 días</li></ul>
+        <a class="b b-sec" href="exhibidores.html">Ver exhibidores</a>
+      </div>
+      </div>
+      <div class="letra">
+        <div><b>La mensualidad incluye</b>Tu página siempre en línea, soporte por WhatsApp de lunes a sábado, hasta 3 cambios al mes y arreglos sin costo.</div>
+        <div><b>Cómo se paga</b>50% al empezar y 50% al entregar, después de ver tu demo gratis.</div>
+        <div><b>Sin plazo forzoso</b>Si quieres cancelar, solo avísame con 15 días de anticipación.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab" aria-labelledby="t-lab">
+    <div class="c">
       <div>
-        <h2 id="t-marca">LilGhost<br>Studio<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
-        <p>Un estudio chiquito que arma sistemas a la medida para negocios locales. Sin plantillas genéricas y sin intermediarios: me escribes y te atiendo yo.</p>
-        <a class="btn-out" href="laboratorio.html">Conoce el laboratorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2 id="t-lab">También hago proyectos propios</h2>
+        <p class="sub">Herramientas que funcionan solas todos los días. Si puedo hacer esto, imagina lo que podemos hacer para tu negocio.</p>
+        <ul class="lista">
+          <li><b>El DOF sin drama</b><span>El Diario Oficial, fácil de leer</span></li>
+          <li><b>Piso de Remates</b><span>Simulación de la Bolsa Mexicana</span></li>
+          <li><b>ReCocina</b><span>Menos desperdicio en restaurantes</span></li>
+        </ul>
+        <a class="b b-sec" href="laboratorio.html">Ver el laboratorio</a>
       </div>
-    </div>
-    <div class="papel-wrap">
-      <svg class="dd" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5 14 15 1-12 9 4 15-12-8-13 9 4-16L4 19l15-1z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-      <div class="papel">
-        <h3>¿Tienes un negocio?</h3>
-        <p>Te mando una demo gratis con tu nombre y tus servicios. Sin compromiso.</p>
-        <a class="campo-wa" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbeme por WhatsApp<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <div class="tres">
+        <div class="cel"><img src="img/proyectos/dof-cel.jpg" alt="El DOF sin drama" loading="lazy" width="375" height="812"></div>
+        <div class="cel"><img src="img/proyectos/piso-cel.jpg" alt="Piso de Remates" loading="lazy" width="375" height="812"></div>
+        <div class="cel"><img src="img/proyectos/recocina-cel.jpg" alt="ReCocina" loading="lazy" width="375" height="812"></div>
       </div>
-      <span class="cuadros" aria-hidden="true"></span>
     </div>
   </section>
 
-  <footer class="pie">
-    <img src="img/logo.png" alt="LilGhost Studio">
-    <nav aria-label="Páginas">
-      <a href="paginas-web.html">Páginas web</a>
-      <a href="exhibidores.html">Exhibidores</a>
-      <a href="catalogo.html">Catálogo</a>
-      <a href="precios.html">Precios</a>
-      <a href="laboratorio.html">Laboratorio</a>
-      <a href="preguntas.html">Preguntas</a>
-    </nav>
-    <div class="redes">
-      <a href="https://www.instagram.com/lilghost.studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-      <a href="https://wa.me/527711948929" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg></a>
+  <section class="faq" id="preguntas" aria-labelledby="t-faq">
+    <div class="c">
+      <div>
+        <h2 id="t-faq">Preguntas frecuentes</h2>
+        <a class="mas" href="preguntas.html">Ver todas las preguntas</a>
+      </div>
+      <div><details><summary>¿Mis clientes tienen que descargar una app?<span aria-hidden="true"></span></summary><p>No. Abren tu página desde el navegador. Con el exhibidor solo acercan el celular, y si no tiene NFC escanean el código QR con la cámara.</p></details><details><summary>¿Cuánto tarda en estar lista?<span aria-hidden="true"></span></summary><p>Una página con citas queda lista en 10 a 15 días. Un exhibidor NFC, en 5 a 7 días.</p></details><details><summary>¿Cómo se paga?<span aria-hidden="true"></span></summary><p>Primero te enseño una demo gratis. Si te gusta, pagas 50% al empezar y 50% al entregar.</p></details><details><summary>¿Qué incluye la mensualidad?<span aria-hidden="true"></span></summary><p>Tu página siempre en línea, soporte por WhatsApp de lunes a sábado, hasta 3 cambios al mes y arreglos sin costo.</p></details><details><summary>¿Me puedo salir cuando quiera?<span aria-hidden="true"></span></summary><p>Sí. No hay plazo forzoso: solo avísame con 15 días de anticipación.</p></details></div>
     </div>
-    <span class="firma">Hagamos algo<br>chido.<svg class="dd" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 20c14-16 20 10 34-4s18 12 32-2 20 10 30-2 14 2 18 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span>
-  </footer>
-</div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="c">
+      <div class="final-box">
+        <img src="img/lilghost.svg" alt="">
+        <div>
+          <h2 id="t-final">Pide tu demo gratis</h2>
+          <p>Te mando por WhatsApp una demo con el nombre y los servicios de tu negocio. Sin compromiso.</p>
+        </div>
+        <a class="b b-pri" href="https://wa.me/527711948929?text=Hola%2C%20quiero%20una%20demo%20gratis%20de%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8.7 19L3 21z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="c">
+    <div>
+      <img src="img/logo.png" alt="LilGhost Studio" width="300" height="117">
+      <p>Páginas con citas, tarjetas de sellos y exhibidores NFC para negocios locales.</p>
+    </div>
+    <div><h4>Servicios</h4><ul><li><a href="paginas-web.html">Páginas web</a></li><li><a href="exhibidores.html">Exhibidores NFC</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="precios.html">Precios</a></li></ul></div>
+    <div><h4>Estudio</h4><ul><li><a href="laboratorio.html">Laboratorio</a></li><li><a href="preguntas.html">Preguntas</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="https://wa.me/527711948929" target="_blank" rel="noopener">WhatsApp 771 194 8929</a></li><li><a href="https://www.instagram.com/lilghost.studio/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <p class="legal">© 2026 LilGhost Studio</p>
+  </div>
+</footer>
 
 <nav class="dock" aria-label="Menú principal">
   <div class="dock-panel">
@@ -619,9 +538,11 @@
   </div>
 </nav>
 
-<script src="constructor.js" defer></script>
+<script>
+  // Línea bajo el encabezado al bajar.
+  (function(){ var h=document.querySelector('.hd'); function r(){ h.classList.toggle('is-floating', scrollY>8); } addEventListener('scroll', r, {passive:true}); r(); })();
+</script>
 <script src="configurador.js" defer></script>
-<script src="tilt.js" defer></script>
 <script src="dock.js" defer></script>
 <script src="tema.js" defer></script>
 </body>
