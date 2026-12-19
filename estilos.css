@@ -497,3 +497,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header.slim.is-floating .brand img.brand-ghost{ height:36px !important; }
 @media (max-width:640px){ .brand img.brand-ghost{ height:40px !important; } }
 @media (prefers-reduced-motion: reduce){ .brand img.brand-ghost{ transition:none; } }
+
+/* ---------- Arena en movimiento (arena.js) ---------- */
+.arena-polvo{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.arena-dunas{ display:block; width:100%; pointer-events:none; }
+:root.arena-on[data-theme="dark"] body::after{ display:none; }
