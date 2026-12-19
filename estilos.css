@@ -1,57 +1,60 @@
 /* ---- LilGhost Studio · estilos compartidos ----
    Papel cuadriculado, contornos negros gruesos, sombras duras y garabatos. */
 
+/* Paleta LilGhost: Ghost Black, Off White, Acid Lime, Electric Purple, Studio Red, Warm Yellow. */
 :root{
-  --ink: #111111;
-  --ink-soft: #3d3d3d;
-  --paper: #ffffff;
-  --grid: #C2D7F5;
-  --blue: #4285F4;
-  --red: #EA4335;
-  --yellow: #FBBC05;
-  --yellow-soft: #FFE27A;
-  --green: #34A853;
-  --pink: #FF5FA2;
-  --purple: #8B5CF6;
-  /* Fondo de la página y superficies (tarjetas, botones, encabezado). */
-  --bg: #ffffff;
-  /* Texto sobre fondos de color pastel (amarillo, verde, tintes): siempre oscuro. */
-  --on-pastel: #111111;
-  --on-pastel-soft: #3d3d3d;
-  /* Texto sobre fondos de color --ink (botones oscuros). */
-  --on-ink: #ffffff;
-  --marker: var(--yellow-soft);
-  --tape-text: var(--yellow-soft);
-  --banner-bg: #FFE1DE;
-  --dot-off: #cfcfcf;
-  --sk1: #ececec;
-  --sk2: #f9f9f9;
+  --black:#141414; --off:#F2F0E8; --lime:#D8FF24; --violet:#5730D5; --studio-red:#E44735; --warm:#EABF4B;
+  /* Modo claro: papel off-white y tinta negra. */
+  --ink: #141414;
+  --ink-soft: #4a4842;
+  --paper: #FBFAF5;
+  --grid: transparent;
+  --blue: var(--violet);
+  --red: var(--studio-red);
+  --yellow: var(--lime);
+  --yellow-soft: var(--lime);
+  --green: var(--lime);
+  --pink: var(--studio-red);
+  --purple: var(--violet);
+  --bg: var(--off);
+  --on-pastel: #141414;
+  --on-pastel-soft: #3a3a3a;
+  --on-ink: var(--off);
+  --marker: var(--lime);
+  --tape-text: var(--lime);
+  --banner-bg: #F6D9D4;
+  --dot-off: #cfcbbf;
+  --sk1: #e6e3d9;
+  --sk2: #f3f1ea;
   --logo-filter: none;
+  --grain-op: .35;
   color-scheme: light;
-  --border: 3px solid var(--ink);
+  --border: 2.5px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
   --shadow-sm: 3px 3px 0 var(--ink);
-  --radius: 18px;
+  --radius: 20px;
 }
 
-/* ---------- Modo oscuro ----------
-   El tema lo decide data-theme en <html>: lo que eligió la persona con el botón
-   o, si nunca eligió, la configuración del celular o la computadora. */
+/* ---------- Modo oscuro (el de siempre) ----------
+   Negro con grano, tinta off-white. El botón del dock cambia a claro. */
 :root[data-theme="dark"]{
-  --bg: #141419;
-    --paper: #202027;
-    --ink: #F2EEE3;
-    --ink-soft: #C9C4B8;
-    --grid: #263552;
-    --on-ink: #141419;
-    --marker: rgba(251, 188, 5, 0.42);
-    --tape-text: #141419;
-    --banner-bg: #4a2422;
-    --dot-off: #55555f;
-    --sk1: #2a2a32;
-    --sk2: #36363f;
-    --logo-filter: invert(1);
-    color-scheme: dark;
+  --bg: #141414;
+  --paper: #1E1E1E;
+  --ink: #F2F0E8;
+  --ink-soft: #B9B6AC;
+  --blue: var(--lime);
+  --on-ink: #141414;
+  --marker: rgba(216,255,36,.38);
+  --tape-text: #141414;
+  --banner-bg: #4a2422;
+  --dot-off: #4a4a4a;
+  --sk1: #262626;
+  --sk2: #303030;
+  --logo-filter: invert(1);
+  --grain-op: .55;
+  --shadow: 5px 5px 0 #000;
+  --shadow-sm: 3px 3px 0 #000;
+  color-scheme: dark;
 }
 
 *{box-sizing:border-box;}
@@ -59,15 +62,17 @@ html,body{margin:0; padding:0;}
 html{scroll-behavior:smooth; overflow-x:clip;}
 body{
   min-height:100vh;
-  font-family:'DM Sans', system-ui, sans-serif;
+  font-family:'Space Grotesk', system-ui, sans-serif;
+  font-synthesis-weight:none;
   color:var(--ink);
   background-color:var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1.5px, rgba(255,255,255,0) 1.5px),
-    linear-gradient(90deg, var(--grid) 1.5px, rgba(255,255,255,0) 1.5px);
-  background-size:34px 34px;
-  background-position:-1px -1px;
   overflow-x:clip;
+}
+/* Grano de papel fotocopiado encima de todo (no bloquea clics). */
+body::before{
+  content:""; position:fixed; inset:0; z-index:100; pointer-events:none;
+  opacity:var(--grain-op);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img{max-width:100%;}
 a{color:inherit;}
@@ -223,18 +228,19 @@ body.has-dock .wrap{padding-bottom:130px;}
 
 /* ---------- Tipografía ---------- */
 .display{
-  font-family:'Bricolage Grotesque', 'DM Sans', sans-serif;
-  font-weight:800;
-  letter-spacing:-0.02em;
-  line-height:1.02;
+  font-family:'Space Grotesk', 'Space Grotesk', sans-serif;
+  font-weight:700;
+  letter-spacing:-0.035em;
+  line-height:.98;
   margin:0;
 }
-.hand{font-family:'Caveat', cursive; font-weight:700;}
+.hand{font-family:'Caveat Brush', cursive; font-weight:400;}
+.mono{font-family:'Space Mono', ui-monospace, monospace;}
 .marker{
   background:linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
   padding:0 .08em;
 }
-.lead{font-size:17px; line-height:1.6; color:var(--ink-soft); max-width:520px;}
+.lead{font-family:'Space Mono', ui-monospace, monospace; font-size:15.5px; line-height:1.65; color:var(--ink-soft); max-width:520px;}
 
 .section-head{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin:0 0 22px;}
 .section-head h2{font-size:clamp(28px,4vw,40px);}
@@ -329,7 +335,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .tilt-card:hover{box-shadow:9px 9px 0 var(--ink);}
 .tilt-card .tilt-head{position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:20px 22px 6px;}
-.tilt-card h3{margin:0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:21px; line-height:1.15;}
+.tilt-card h3{margin:0; font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:21px; line-height:1.15;}
 .tilt-card p{position:relative; z-index:1; margin:0 22px; max-width:26ch; font-size:14.5px; line-height:1.45; color:var(--ink-soft);}
 .pill-split{display:inline-flex; align-self:flex-start; flex:none; font-size:13px; font-weight:700; white-space:nowrap; border:2.5px solid var(--ink); border-radius:999px; overflow:hidden;}
 .pill-split span{padding:4px 10px; background:var(--paper);}
